@@ -16,13 +16,12 @@ export type Photo = ReturnType<typeof px>;
 export const p = px;
 
 /* Hero + featured */
-export const hero = px(
-  1066171,
-  'pexels-photo-1066171.jpeg',
-  1600,
-  2000,
-  'Moody studio portrait of a model in dramatic directional light',
-);
+export const hero: Photo = {
+  id: 1001,
+  url: '/home-hero.png',
+  full: '/home-hero.png',
+  alt: 'Interior design portfolio background',
+};
 
 /* Portrait (2:3) */
 export const portrait: Photo[] = [

@@ -40,52 +40,54 @@ const featured = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
-        <motion.img
-          src={hero.url}
-          alt={hero.alt}
-          initial={{ opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/35" />
+      
+{/* Hero */}
+<section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
+  <img
+    src={hero.url}
+    alt={hero.alt}
+    className="absolute inset-0 h-full w-full object-cover"
+  />
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="text-[11px] tracking-wide3 text-white/80"
-          >
-            {site.tagline.toUpperCase()}
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-6 font-serif text-5xl leading-[1.05] md:text-8xl"
-          >
-            {site.name.toUpperCase()}
-          </motion.h1>
-        </div>
+  <div className="absolute inset-0 bg-black/20" />
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.6 }}
-          className="absolute inset-x-0 bottom-8 flex flex-col items-center gap-3 text-white/70"
-        >
-          <span className="text-[10px] tracking-wide3">SCROLL TO EXPLORE</span>
-          <motion.span
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ArrowDown size={16} strokeWidth={1.25} />
-          </motion.span>
-        </motion.div>
-      </section>
+  {/* Main heading - left side */}
+  <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
+    <p className="mb-6 text-xs tracking-[0.25em]">
+      INTERIOR DESIGN PORTFOLIO
+    </p>
+
+    <h1 className="font-serif text-4xl leading-tight md:text-6xl">
+      Interior <span className="text-[#c9ad8c]">· Workplace</span> ·
+      <br className="hidden md:block" /> Hospitality
+    </h1>
+
+    <p className="mt-5 text-xs tracking-[0.2em]">
+      SPACES DESIGNED FOR PEOPLE, WELLBEING AND PRODUCTIVITY
+    </p>
+  </div>
+
+  {/* Name - bottom left */}
+  <div className="absolute bottom-10 left-6 text-white md:bottom-12 md:left-24">
+    <p className="text-lg tracking-[0.3em]">
+      ANUSHA MARRIPATI
+    </p>
+    <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
+      MA INTERIOR DESIGN
+    </p>
+  </div>
+
+  {/* Explore projects - bottom right */}
+  <Link
+    to="/portfolio"
+    className="absolute bottom-12 right-6 flex items-center gap-4
+    border-b border-white pb-2 text-xs tracking-[0.2em] text-white
+    md:right-24"
+  >
+    EXPLORE PROJECTS <span className="text-lg">↓</span>
+  </Link>
+</section>
+
 
       {/* Featured portfolio */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">

@@ -1,12 +1,15 @@
+
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { site } from '@/lib/site';
 
-const links = [
+const linksLeft = [
   { to: '/', label: 'HOME' },
   { to: '/portfolio', label: 'PORTFOLIO' },
+];
+
+const linksRight = [
   { to: '/about', label: 'ABOUT' },
   { to: '/contact', label: 'CONTACT' },
 ];
@@ -15,6 +18,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+
   const dark = location.pathname !== '/';
 
   useEffect(() => {
@@ -24,47 +28,58 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
+  useEffect(() => setOpen(false), [location.pathname]);
 
   const solid = scrolled || dark || open;
 
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid ? 'bg-paper/95 text-ink backdrop-blur-sm border-b border-line' : 'text-white'
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 py-5 md:px-12">
-        <Link to="/" className="font-serif text-lg tracking-wide md:text-xl" aria-label="Home">
-          {site.name.toUpperCase()}
-        </Link>
+  const linkClass = ({ isActive }: { isActive: boolean }) =>
+    `text-[11px] tracking-[0.18em] transition-opacity hover:opacity-100 ${
+      isActive ? 'opacity-100' : 'opacity-70'
+    }`;
 
-        <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end={l.to === '/'}
-              className={({ isActive }) =>
-                `text-[11px] tracking-wide2 transition-opacity duration-300 hover:opacity-100 ${
-                  isActive ? 'opacity-100' : 'opacity-60'
-                }`
-              }
-            >
-              {l.label}
+  return (
+    <header className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+      solid
+        ? 'bg-paper/95 text-ink backdrop-blur-sm border-b border-line'
+        : 'text-white'
+    }`}>
+
+      <div className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center px-6 py-4 md:px-12">
+
+        {/* LEFT NAVIGATION */}
+        <nav className="hidden md:flex items-center gap-10">
+          {linksLeft.map(link => (
+            <NavLink key={link.to} to={link.to} end={link.to === '/'} className={linkClass}>
+              {link.label}
             </NavLink>
           ))}
         </nav>
 
+        {/* CENTRE LOGO IMAGE */}
+        <Link to="/" className="justify-self-center" aria-label="Home">
+          <img
+  src="/eg-logo.png"
+  alt="EG Monogram Logo"
+  className="h-14 w-auto object-contain"
+/>
+        </Link>
+
+        {/* RIGHT NAVIGATION */}
+        <nav className="hidden md:flex items-center justify-end gap-10">
+          {linksRight.map(link => (
+            <NavLink key={link.to} to={link.to} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        {/* MOBILE MENU */}
         <button
-          className="md:hidden p-1"
-          onClick={() => setOpen((v) => !v)}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          aria-expanded={open}
+          className="justify-self-end md:hidden"
+          onClick={() => setOpen(v => !v)}
+          aria-label="Toggle menu"
         >
-          {open ? <X size={22} strokeWidth={1.25} /> : <Menu size={22} strokeWidth={1.25} />}
+          {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
@@ -74,21 +89,12 @@ export default function Header() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-line bg-paper md:hidden"
-            aria-label="Mobile"
+            className="overflow-hidden bg-paper text-ink md:hidden"
           >
             <div className="flex flex-col gap-6 px-6 py-8">
-              {links.map((l) => (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  end={l.to === '/'}
-                  className={({ isActive }) =>
-                    `font-serif text-2xl ${isActive ? 'text-ink' : 'text-smoke'}`
-                  }
-                >
-                  {l.label}
+              {[...linksLeft, ...linksRight].map(link => (
+                <NavLink key={link.to} to={link.to} className="text-sm tracking-widest">
+                  {link.label}
                 </NavLink>
               ))}
             </div>
