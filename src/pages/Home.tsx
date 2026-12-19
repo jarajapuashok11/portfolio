@@ -92,52 +92,70 @@ export default function Home() {
       </section>
 
       
-      {/* Introduction section */}
-      <section className="bg-[#F7F6F2] px-6 py-20 md:px-12 md:py-28">
-        <div className="mx-auto max-w-[1600px]">
+{/* Introduction Section */}
+<section className="relative overflow-hidden bg-[#090909] px-6 py-24 text-white md:px-12 md:py-32">
+  <div className="mx-auto grid max-w-[1600px] grid-cols-1 items-center gap-14 md:grid-cols-12 md:gap-10">
 
-          <Reveal>
-            <p className="mb-12 text-[11px] tracking-[0.35em] text-[#8B8178]">
-              INTRODUCTION
+    {/* Left side - Text */}
+    <div className="relative z-10 md:col-span-7">
+
+      {/* Section label */}
+      <Reveal>
+        <div className="mb-12 flex items-center gap-6">
+          <span className="h-[2px] w-16 bg-[#C8102E]" />
+          <p className="font-serif text-xs tracking-[0.4em] text-white/80">
+            INTRODUCTION
+          </p>
+        </div>
+      </Reveal>
+
+      {/* Main heading */}
+      <Reveal delay={0.1}>
+        <h2 className="font-serif text-5xl font-normal leading-[1.08] tracking-tight md:text-6xl lg:text-7xl">
+          Designing
+          <br />
+          Beyond the
+          <br />
+          <span className="text-[#C8102E]">Ordinary.</span>
+        </h2>
+      </Reveal>
+
+      {/* Description */}
+      <Reveal delay={0.2}>
+        <div className="mt-12 max-w-2xl border-l-2 border-[#C8102E] pl-6 md:pl-8">
+          <div className="space-y-6 font-serif text-base leading-[1.9] text-white/80 md:text-lg">
+            <p>
+              I am Eshwar Gosangi, an MA Interior Design graduate with an
+              interest in creating thoughtful, functional and experience-led
+              interior environments. My design approach explores the
+              relationship between people, architecture, materials and
+              spatial experience.
             </p>
 
-            <h2 className="max-w-6xl font-serif text-4xl leading-[1.15] tracking-[-0.03em] text-[#252525] md:text-6xl lg:text-[78px]">
-              DESIGNING
-              <br />
-              BEYOND THE <span className="italic text-[#805C63]">ORDINARY.</span>
-            </h2>
-          </Reveal>
-
-          <div className="mt-20 grid grid-cols-1 items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
-
-            <Reveal className="md:col-span-7">
-              <div className="max-w-2xl space-y-8 text-base leading-[1.9] text-[#77736F] md:text-lg">
-                <p>
-                  I am Eshwar Gosangi, an MA Interior Design graduate with an
-                  interest in creating thoughtful, functional and experience-led
-                  interior environments. My design approach explores the
-                  relationship between people, architecture, materials and
-                  spatial experience.
-                </p>
-
-                <p>
-                  My work focuses on adaptive reuse, workplace environments,
-                  wellbeing, material exploration and contemporary interior
-                  design.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal className="md:col-span-5">
-              <PhotoFrame
-                photo={photographer}
-                className="aspect-[4/5] w-full"
-              />
-            </Reveal>
-
+            <p>
+              My work focuses on adaptive reuse, workplace environments,
+              wellbeing, material exploration and contemporary interior design.
+            </p>
           </div>
         </div>
-      </section>
+      </Reveal>
+
+    </div>
+
+    {/* Right side - Interior Image */}
+    <Reveal delay={0.2} className="relative md:col-span-5">
+      <div className="relative">
+        <img
+          src="/introduction-image.jpg"
+          alt="Interior design architectural composition"
+          className="h-[500px] w-full object-cover md:h-[650px]"
+        />
+        <div className="pointer-events-none absolute inset-0 border border-white/10" />
+      </div>
+    </Reveal>
+
+  </div>
+</section>
 
 
       {/* About preview */}
