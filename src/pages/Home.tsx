@@ -194,7 +194,7 @@ export default function Home() {
       <div className="relative mt-16 h-[300px] overflow-hidden bg-[#171717] md:mt-20 md:h-[600px]">
 
         <video
-          className="h-full w-full object-cover"
+          className="aspect-video max-h-[300px] w-full object-cover md:max-h-[340px]"
           src="/portfolio-reel.mp4"
           autoPlay
           muted
@@ -216,7 +216,7 @@ export default function Home() {
       className="flex w-max gap-5"
       animate={{ x: ['0%', '-50%'] }}
       transition={{
-        duration: 40,
+        duration: 30,
         ease: 'linear',
         repeat: Infinity,
       }}
