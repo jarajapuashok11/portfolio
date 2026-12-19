@@ -61,24 +61,17 @@ export default function Home() {
 <motion.h1
   initial={{ opacity: 0, y: 35 }}
   animate={{ opacity: 1, y: 0 }}
-  transition={{
-    duration: 1.2,
-    delay: 0.3,
-    ease: [0.22, 1, 0.36, 1],
-  }}
-  className="font-serif text-4xl leading-tight md:text-6xl text-white"
+  transition={{ duration: 1.2, delay: 0.3 }}
+  className="font-serif text-3xl leading-tight md:text-5xl text-white"
 >
-  Interior ·{' '}
-  <motion.span
-    initial={{ opacity: 0, y: 20 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 1, delay: 0.8 }}
-    className="inline-block text-[#C8102E]"
-  >
-    Workplace
-  </motion.span>
-  {' '}· Hospitality
+  Interior
+  <span className="mx-2 text-2xl md:text-3xl">·</span>
+  <span className="text-[#C8102E]">Workplace</span>
+  <span className="mx-2 text-2xl md:text-3xl">·</span>
+  Hospitality
 </motion.h1>
+
+
 
 
     <motion.p
@@ -87,7 +80,7 @@ export default function Home() {
   transition={{ duration: 1.2, delay: 1.2 }}
   className="mt-5 text-xs tracking-[0.2em] text-white"
 >
-  SPACES DESIGNED FOR PEOPLE, WELLBEING AND PRODUCTIVITY
+  Designing beyond the ordinary
 </motion.p>
   </div>
 
