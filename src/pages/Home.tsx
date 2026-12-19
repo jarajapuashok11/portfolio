@@ -61,7 +61,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3 }}
-            className="font-serif text-xl leading-tight text-white md:text-1xl"
+            className="font-serif text-xl leading-tight text-white md:text-2xl"
           >
             Interior
             <span className="mx-1 text-sm md:text-base">·</span>
