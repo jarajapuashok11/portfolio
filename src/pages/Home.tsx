@@ -76,7 +76,6 @@ export default function Home() {
             transition={{ duration: 1.2, delay: 1.2 }}
             className="mt-5 text-xs tracking-[0.2em] text-white"
           >
-            Designing beyond the ordinary
           </motion.p>
         </div>
 
