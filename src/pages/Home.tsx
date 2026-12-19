@@ -91,55 +91,54 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* Featured portfolio */}
-      <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-        <Reveal>
-          <p className="eyebrow">FEATURED WORK</p>
-          <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">
-            Spaces shaped by people and purpose.
-          </h2>
-        </Reveal>
+      
+      {/* Introduction section */}
+      <section className="bg-[#F7F6F2] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-[1600px]">
 
-        <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-24 md:gap-x-8">
-          {featured.map((item, i) => (
-            <Reveal
-              key={item.title}
-              className={item.layout}
-              delay={(i % 2) * 0.1}
-            >
-              <PhotoFrame
-                photo={item.cover}
-                caption={item.title}
-                category={item.category}
-                href={item.href}
-                className="h-full w-full"
-                priority={i === 0}
-              />
+          <Reveal>
+            <p className="mb-12 text-[11px] tracking-[0.35em] text-[#8B8178]">
+              INTRODUCTION
+            </p>
 
-              <div className="mt-4 flex items-baseline justify-between">
-                <p className="font-serif text-lg">{item.title}</p>
-                <p className="text-sm tracking-wide2 text-smoke">
-                  {item.category}
+            <h2 className="max-w-6xl font-serif text-4xl leading-[1.15] tracking-[-0.03em] text-[#252525] md:text-6xl lg:text-[78px]">
+              DESIGNING
+              <br />
+              BEYOND THE <span className="italic text-[#805C63]">ORDINARY.</span>
+            </h2>
+          </Reveal>
+
+          <div className="mt-20 grid grid-cols-1 items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
+
+            <Reveal className="md:col-span-7">
+              <div className="max-w-2xl space-y-8 text-base leading-[1.9] text-[#77736F] md:text-lg">
+                <p>
+                  I am Eshwar Gosangi, an MA Interior Design graduate with an
+                  interest in creating thoughtful, functional and experience-led
+                  interior environments. My design approach explores the
+                  relationship between people, architecture, materials and
+                  spatial experience.
+                </p>
+
+                <p>
+                  My work focuses on adaptive reuse, workplace environments,
+                  wellbeing, material exploration and contemporary interior
+                  design.
                 </p>
               </div>
             </Reveal>
-          ))}
-        </div>
 
-        <Reveal className="mt-20 flex justify-center">
-          <Link
-            to="/portfolio"
-            className="group flex items-center gap-3 border border-ink px-8 py-4 text-[11px] tracking-wide2 transition-colors duration-300 hover:bg-ink hover:text-white"
-          >
-            VIEW FULL PORTFOLIO
-            <ArrowRight
-              size={14}
-              strokeWidth={1.5}
-              className="transition-transform duration-300 group-hover:translate-x-1"
-            />
-          </Link>
-        </Reveal>
+            <Reveal className="md:col-span-5">
+              <PhotoFrame
+                photo={photographer}
+                className="aspect-[4/5] w-full"
+              />
+            </Reveal>
+
+          </div>
+        </div>
       </section>
+
 
       {/* About preview */}
       <section className="bg-wash">
