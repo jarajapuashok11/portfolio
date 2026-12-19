@@ -53,15 +53,15 @@ export default function Home() {
 
         {/* Main heading - left side */}
         <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
-          <p className="mb-6 text-xs tracking-[0.25em]">
-            INTERIOR DESIGN PORTFOLIO
+          <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
+            INTERIOR DESIGNER PORTFOLIO
           </p>
 
           <motion.h1
             initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3 }}
-            className="font-serif text-xl leading-tight text-white md:text-2xl"
+            className="font-serif text-xl leading-tight text-white md:text-1xl"
           >
             Interior
             <span className="mx-1 text-sm md:text-base">·</span>
