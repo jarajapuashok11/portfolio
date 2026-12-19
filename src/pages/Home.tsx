@@ -51,32 +51,24 @@ export default function Home() {
 
         <div className="absolute inset-0 bg-black/20" />
 
-        {/* Main heading - left side */}
-        <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
-          <p className="mb-7 text-[10px] tracking-[0.2em]">
-  INTERIOR DESIGN PORTFOLIO
-</p>
+        {/* Main heading */}
+        <div className="absolute left-6 top-[58%] -translate-y-1/2 text-white md:left-24">
+          <p className="mb-7 text-xs tracking-[0.25em] text-white/70">
+            INTERIOR DESIGN PORTFOLIO
+          </p>
 
-<motion.h1
-  initial={{ opacity: 0, y: 35 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 1.2, delay: 0.3 }}
-  className="font-serif text-lg leading-relaxed text-white md:text-2xl"
->
-  Interior
-  <span className="mx-2 text-xs md:text-sm">·</span>
-  <span className="text-[#C8102E]">Workplace</span>
-  <span className="mx-2 text-xs md:text-sm">·</span>
-  Hospitality
-</motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.2, delay: 1.2 }}
-            className="mt-5 text-xs tracking-[0.2em] text-white"
+          <motion.h1
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="font-serif text-3xl leading-tight md:text-5xl lg:text-6xl"
           >
-          </motion.p>
+            Interior
+            <span className="mx-3 text-2xl md:text-4xl">·</span>
+            <span className="text-[#C8102E]">Workplace</span>
+            <span className="mx-3 text-2xl md:text-4xl">·</span>
+            Hospitality
+          </motion.h1>
         </div>
 
         {/* Name - bottom left */}
@@ -123,6 +115,7 @@ export default function Home() {
                 className="h-full w-full"
                 priority={i === 0}
               />
+
               <div className="mt-4 flex items-baseline justify-between">
                 <p className="font-serif text-lg">{item.title}</p>
                 <p className="text-sm tracking-wide2 text-smoke">
@@ -206,6 +199,7 @@ export default function Home() {
             <a href={`mailto:${site.email}`} className="link-underline text-ink">
               {site.email}
             </a>
+
             <a
               href={site.instagram}
               target="_blank"
@@ -214,6 +208,7 @@ export default function Home() {
             >
               {site.instagramHandle}
             </a>
+
             <p>{site.location}</p>
           </div>
         </Reveal>
