@@ -216,7 +216,7 @@ export default function Home() {
     className="flex w-max gap-4"
     animate={{ x: ['0%', '-50%'] }}
     transition={{
-      duration: 25,
+      duration: 75,
       ease: 'linear',
       repeat: Infinity,
     }}
