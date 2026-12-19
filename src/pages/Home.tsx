@@ -52,7 +52,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/20" />
 
         {/* Main heading */}
-        <div className="absolute left-6 top-[calc(58%-5cm)] -translate-y-1/2 text-white md:left-24">
+        <div className="absolute left-6 top-[calc(58%-4cm)] -translate-y-1/2 text-white md:left-24">
           <p className="mb-7 text-xs tracking-[0.25em] text-white/70">
             INTERIOR DESIGN PORTFOLIO
           </p>
