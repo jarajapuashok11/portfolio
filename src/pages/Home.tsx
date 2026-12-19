@@ -189,60 +189,60 @@ export default function Home() {
       </div>
     </Reveal>
 
-    {/* Main video */}
-    <Reveal delay={0.2}>
-      <div className="relative mt-16 h-[300px] overflow-hidden bg-[#171717] md:mt-20 md:h-[600px]">
+    
+{/* Main video */}
+<Reveal delay={0.2}>
+  <div className="mx-auto mt-12 w-full max-w-[750px] overflow-hidden bg-[#171717] md:mt-16">
 
-        <video
-          className="aspect-video max-h-[300px] w-full object-cover md:max-h-[340px]"
-          src="/portfolio-reel.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          controls
-          poster="/video-poster.jpg"
-        />
-
-      </div>
-    </Reveal>
+    <video
+      className="block aspect-video h-auto w-full object-cover"
+      src="/portfolio-reel.mp4"
+      muted
+      loop
+      playsInline
+      controls
+      poster="/video-poster.jpg"
+    />
 
   </div>
+</Reveal>
 
-  {/* Moving image gallery */}
-  <div className="mt-16 overflow-hidden border-y border-white/10 bg-[#090909] py-7 md:mt-20 md:py-10">
-
-    <motion.div
-      className="flex w-max gap-5"
-      animate={{ x: ['0%', '-50%'] }}
-      transition={{
-        duration: 30,
-        ease: 'linear',
-        repeat: Infinity,
-      }}
-    >
-
-      {[...landscape, ...portrait, ...landscape, ...portrait].map(
-        (photo, index) => (
-          <div
-            key={index}
-            className="h-[220px] w-[280px] shrink-0 overflow-hidden md:h-[320px] md:w-[420px]"
-          >
-            <img
-              src={photo.url}
-              alt={photo.alt}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-            />
-          </div>
-        )
-      )}
-
-    </motion.div>
 
   </div>
+{/* Moving image gallery */}
+<div className="mt-12 overflow-hidden border-y border-white/10 bg-[#090909] py-6 md:mt-16 md:py-8">
 
+  <motion.div
+    className="flex w-max gap-4"
+    animate={{ x: ['0%', '-50%'] }}
+    transition={{
+      duration: 25,
+      ease: 'linear',
+      repeat: Infinity,
+    }}
+  >
+
+    {[...landscape, ...portrait, ...landscape, ...portrait].map(
+      (photo, index) => (
+        <div
+          key={index}
+          className="h-[170px] w-[230px] shrink-0 overflow-hidden md:h-[240px] md:w-[340px]"
+        >
+          <img
+            src={photo.url}
+            alt={photo.alt}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+          />
+        </div>
+      )
+    )}
+
+  </motion.div>
+
+</div>
 </section>
+  
 
 
       {/* Contact preview */}
