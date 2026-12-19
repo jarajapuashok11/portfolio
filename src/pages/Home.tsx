@@ -53,22 +53,22 @@ export default function Home() {
 
         {/* Main heading - left side */}
         <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
-          <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
-            INTERIOR DESIGNER PORTFOLIO
-          </p>
+          <p className="mb-7 text-[10px] tracking-[0.2em]">
+  INTERIOR DESIGN PORTFOLIO
+</p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.3 }}
-            className="font-serif text-xl leading-tight text-white md:text-3xl"
-          >
-            Interior
-            <span className="mx-1 text-sm md:text-base">·</span>
-            <span className="text-[#C8102E]">Workplace</span>
-            <span className="mx-1 text-sm md:text-base">·</span>
-            Hospitality
-          </motion.h1>
+<motion.h1
+  initial={{ opacity: 0, y: 35 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 1.2, delay: 0.3 }}
+  className="font-serif text-lg leading-relaxed text-white md:text-2xl"
+>
+  Interior
+  <span className="mx-2 text-xs md:text-sm">·</span>
+  <span className="text-[#C8102E]">Workplace</span>
+  <span className="mx-2 text-xs md:text-sm">·</span>
+  Hospitality
+</motion.h1>
 
           <motion.p
             initial={{ opacity: 0 }}
