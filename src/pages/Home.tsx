@@ -1,5 +1,6 @@
+
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PhotoFrame from '@/components/PhotoFrame';
 import Reveal from '@/components/Reveal';
@@ -9,28 +10,28 @@ import { site } from '@/lib/site';
 const featured = [
   {
     title: 'Silk & Shadow',
-    category: 'FASHION PHOTOGRAPHY',
+    category: 'INTERIOR DESIGN',
     cover: portrait[3],
     layout: 'col-span-12 aspect-[3/4] md:col-span-5',
     href: '/project/silk-and-shadow',
   },
   {
     title: 'Faces of the City',
-    category: 'PORTRAIT PHOTOGRAPHY',
+    category: 'WORKPLACE DESIGN',
     cover: landscape[0],
     layout: 'col-span-12 aspect-[4/3] md:col-span-7 md:mt-24',
     href: '/project/faces-of-the-city',
   },
   {
     title: 'Golden Hour Diaries',
-    category: 'LIFESTYLE PHOTOGRAPHY',
+    category: 'HOSPITALITY DESIGN',
     cover: landscape[3],
     layout: 'col-span-12 aspect-[3/2] md:col-span-7',
     href: '/project/golden-hour-diaries',
   },
   {
     title: 'Monochrome Journals',
-    category: 'PERSONAL WORK',
+    category: 'RESIDENTIAL DESIGN',
     cover: portrait[9],
     layout: 'col-span-12 aspect-[3/4] md:col-span-5 md:mt-24',
     href: '/project/monochrome-journals',
@@ -40,84 +41,81 @@ const featured = [
 export default function Home() {
   return (
     <>
-      
-{/* Hero */}
-<section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
-  <img
-    src={hero.url}
-    alt={hero.alt}
-    className="absolute inset-0 h-full w-full object-cover"
-  />
+      {/* Hero */}
+      <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
+        <img
+          src={hero.url}
+          alt={hero.alt}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
 
-  <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-black/20" />
 
-  {/* Main heading - left side */}
-  <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
-    <p className="mb-6 text-xs tracking-[0.25em]">
-      INTERIOR DESIGN PORTFOLIO
-    </p>
+        {/* Main heading - left side */}
+        <div className="absolute left-6 top-[43%] -translate-y-1/2 text-white md:left-24">
+          <p className="mb-6 text-xs tracking-[0.25em]">
+            INTERIOR DESIGN PORTFOLIO
+          </p>
 
-    
-<motion.h1
-  initial={{ opacity: 0, y: 35 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 1.2, delay: 0.3 }}
-  className="font-serif text-3xl leading-tight md:text-5xl text-white"
->
-  Interior
-  <span className="mx-2 text-2xl md:text-3xl">·</span>
-  <span className="text-[#C8102E]">Workplace</span>
-  <span className="mx-2 text-2xl md:text-3xl">·</span>
-  Hospitality
-</motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 35 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.3 }}
+            className="font-serif text-xl leading-tight text-white md:text-3xl"
+          >
+            Interior
+            <span className="mx-1 text-sm md:text-base">·</span>
+            <span className="text-[#C8102E]">Workplace</span>
+            <span className="mx-1 text-sm md:text-base">·</span>
+            Hospitality
+          </motion.h1>
 
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1.2, delay: 1.2 }}
+            className="mt-5 text-xs tracking-[0.2em] text-white"
+          >
+            Designing beyond the ordinary
+          </motion.p>
+        </div>
 
+        {/* Name - bottom left */}
+        <div className="absolute bottom-10 left-6 text-white md:bottom-12 md:left-24">
+          <p className="text-lg tracking-[0.3em]">
+            ESHWAR GOSANGI
+          </p>
+          <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
+            INTERIOR DESIGNER
+          </p>
+        </div>
 
-
-    <motion.p
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ duration: 1.2, delay: 1.2 }}
-  className="mt-5 text-xs tracking-[0.2em] text-white"
->
-  Designing beyond the ordinary
-</motion.p>
-  </div>
-
-  {/* Name - bottom left */}
-  <div className="absolute bottom-10 left-6 text-white md:bottom-12 md:left-24">
-    <p className="text-lg tracking-[0.3em]">
-      ESHWAR GOSANGI
-    </p>
-    <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
-      INTERIOR DESIGNER
-    </p>
-  </div>
-
-  {/* Explore projects - bottom right */}
-  <Link
-    to="/portfolio"
-    className="absolute bottom-12 right-6 flex items-center gap-4
-    border-b border-white pb-2 text-xs tracking-[0.2em] text-white
-    md:right-24"
-  >
-    EXPLORE PROJECTS <span className="text-lg">↓</span>
-  </Link>
-</section>
-
+        {/* Explore projects - bottom right */}
+        <Link
+          to="/portfolio"
+          className="absolute bottom-12 right-6 flex items-center gap-4 border-b border-white pb-2 text-xs tracking-[0.2em] text-white md:right-24"
+        >
+          EXPLORE PROJECTS
+          <span className="text-lg">↓</span>
+        </Link>
+      </section>
 
       {/* Featured portfolio */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
         <Reveal>
           <p className="eyebrow">FEATURED WORK</p>
           <h2 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">
-            Stories told in light and shadow.
+            Spaces shaped by people and purpose.
           </h2>
         </Reveal>
 
         <div className="mt-16 grid grid-cols-12 gap-x-6 gap-y-14 md:mt-24 md:gap-x-8">
           {featured.map((item, i) => (
-            <Reveal key={item.title} className={item.layout} delay={(i % 2) * 0.1}>
+            <Reveal
+              key={item.title}
+              className={item.layout}
+              delay={(i % 2) * 0.1}
+            >
               <PhotoFrame
                 photo={item.cover}
                 caption={item.title}
@@ -128,7 +126,9 @@ export default function Home() {
               />
               <div className="mt-4 flex items-baseline justify-between">
                 <p className="font-serif text-lg">{item.title}</p>
-                <p className="text-[10px] tracking-wide2 text-smoke">{item.category}</p>
+                <p className="text-sm tracking-wide2 text-smoke">
+                  {item.category}
+                </p>
               </div>
             </Reveal>
           ))}
@@ -140,7 +140,11 @@ export default function Home() {
             className="group flex items-center gap-3 border border-ink px-8 py-4 text-[11px] tracking-wide2 transition-colors duration-300 hover:bg-ink hover:text-white"
           >
             VIEW FULL PORTFOLIO
-            <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight
+              size={14}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
           </Link>
         </Reveal>
       </section>
@@ -149,29 +153,35 @@ export default function Home() {
       <section className="bg-wash">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 px-6 py-24 md:grid-cols-12 md:gap-8 md:px-12 md:py-36">
           <Reveal className="md:col-span-5">
-            <PhotoFrame photo={photographer} className="aspect-[2/3] w-full" />
+            <PhotoFrame
+              photo={photographer}
+              className="aspect-[2/3] w-full"
+            />
           </Reveal>
 
           <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
             <Reveal>
               <p className="eyebrow">ABOUT</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-                I photograph the quiet moments the world overlooks.
+                Designing spaces that inspire everyday experiences.
               </h2>
             </Reveal>
+
             <Reveal delay={0.1}>
               <p className="mt-8 max-w-xl leading-relaxed text-smoke">
-                I am a photographer working between fashion, editorial and portraiture. My practice
-                is built on patience — waiting for the gesture, the light and the silence to line
-                up. Every commission is treated as a collaboration, every frame as part of a larger
-                story.
+                I am an interior designer passionate about creating thoughtful,
+                functional and meaningful spaces. My approach combines spatial
+                planning, material exploration and visual storytelling to
+                create environments that connect with the people who use them.
               </p>
+
               <p className="mt-6 max-w-xl leading-relaxed text-smoke">
-                Over the past decade my work has appeared in magazines, campaigns and private
-                collections across three continents — always with the same intention: images that
-                feel as considered as they are beautiful.
+                From workplace and hospitality environments to residential
+                interiors, I aim to balance aesthetics, comfort and purpose in
+                every design.
               </p>
             </Reveal>
+
             <Reveal delay={0.2} className="mt-10">
               <Link
                 to="/about"
@@ -188,27 +198,38 @@ export default function Home() {
       <section className="mx-auto max-w-[1600px] px-6 py-24 text-center md:px-12 md:py-40">
         <Reveal>
           <h2 className="mx-auto max-w-4xl font-serif text-4xl leading-tight md:text-7xl">
-            Let&rsquo;s create something together.
+            Let&rsquo;s create something meaningful.
           </h2>
         </Reveal>
+
         <Reveal delay={0.15}>
           <div className="mt-12 flex flex-col items-center gap-4 text-sm text-smoke md:flex-row md:justify-center md:gap-12">
             <a href={`mailto:${site.email}`} className="link-underline text-ink">
               {site.email}
             </a>
-            <a href={site.instagram} target="_blank" rel="noreferrer" className="link-underline text-ink">
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="link-underline text-ink"
+            >
               {site.instagramHandle}
             </a>
             <p>{site.location}</p>
           </div>
         </Reveal>
+
         <Reveal delay={0.25} className="mt-12 flex justify-center">
           <Link
             to="/contact"
             className="group flex items-center gap-3 bg-ink px-10 py-4 text-[11px] tracking-wide2 text-white transition-opacity duration-300 hover:opacity-85"
           >
             GET IN TOUCH
-            <ArrowRight size={14} strokeWidth={1.5} className="transition-transform duration-300 group-hover:translate-x-1" />
+            <ArrowRight
+              size={14}
+              strokeWidth={1.5}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            />
           </Link>
         </Reveal>
       </section>
