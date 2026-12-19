@@ -9,6 +9,10 @@ export default {
         ink: '#111111',
         smoke: '#777777',
         line: '#E5E5E5',
+        charcoal: '#1A1A1A',
+        cream: '#F3EFE8',
+        burgundy: '#7A1F2B',
+        'burgundy-light': '#A8434F',
       },
       fontFamily: {
         serif: ['"Bodoni Moda"', 'Playfair Display', 'Georgia', 'serif'],
