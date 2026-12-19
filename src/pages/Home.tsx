@@ -158,50 +158,92 @@ export default function Home() {
 </section>
 
 
-      {/* About preview */}
-      <section className="bg-wash">
-        <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-12 px-6 py-24 md:grid-cols-12 md:gap-8 md:px-12 md:py-36">
-          <Reveal className="md:col-span-5">
-            <PhotoFrame
-              photo={photographer}
-              className="aspect-[2/3] w-full"
+      
+{/* Selected Work Section */}
+<section className="overflow-hidden bg-[#090909] py-20 text-white md:py-28">
+
+  <div className="mx-auto max-w-[1600px] px-6 md:px-12">
+
+    {/* Section heading */}
+    <Reveal>
+      <div className="mb-8 flex items-center gap-6">
+        <span className="h-[2px] w-14 bg-[#C8102E]" />
+        <p className="text-[11px] tracking-[0.4em] text-white/80">
+          SELECTED WORK
+        </p>
+      </div>
+
+      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
+        <h2 className="max-w-5xl font-serif text-4xl leading-[1.15] md:text-6xl lg:text-7xl">
+          A collection of spaces,
+          <br />
+          ideas and <span className="italic text-[#C8102E]">explorations.</span>
+        </h2>
+
+        <Link
+          to="/portfolio"
+          className="mb-2 flex shrink-0 items-center gap-4 border-b border-[#C8102E] pb-3 text-xs tracking-[0.25em] transition-colors hover:text-[#C8102E]"
+        >
+          VIEW ALL WORK <span className="text-xl">→</span>
+        </Link>
+      </div>
+    </Reveal>
+
+    {/* Main video */}
+    <Reveal delay={0.2}>
+      <div className="relative mt-16 h-[300px] overflow-hidden bg-[#171717] md:mt-20 md:h-[600px]">
+
+        <video
+          className="h-full w-full object-cover"
+          src="/portfolio-reel.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+          poster="/video-poster.jpg"
+        />
+
+      </div>
+    </Reveal>
+
+  </div>
+
+  {/* Moving image gallery */}
+  <div className="mt-16 overflow-hidden border-y border-white/10 bg-[#090909] py-7 md:mt-20 md:py-10">
+
+    <motion.div
+      className="flex w-max gap-5"
+      animate={{ x: ['0%', '-50%'] }}
+      transition={{
+        duration: 40,
+        ease: 'linear',
+        repeat: Infinity,
+      }}
+    >
+
+      {[...landscape, ...portrait, ...landscape, ...portrait].map(
+        (photo, index) => (
+          <div
+            key={index}
+            className="h-[220px] w-[280px] shrink-0 overflow-hidden md:h-[320px] md:w-[420px]"
+          >
+            <img
+              src={photo.url}
+              alt={photo.alt}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
             />
-          </Reveal>
-
-          <div className="flex flex-col justify-center md:col-span-6 md:col-start-7">
-            <Reveal>
-              <p className="eyebrow">ABOUT</p>
-              <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">
-                Designing spaces that inspire everyday experiences.
-              </h2>
-            </Reveal>
-
-            <Reveal delay={0.1}>
-              <p className="mt-8 max-w-xl leading-relaxed text-smoke">
-                I am an interior designer passionate about creating thoughtful,
-                functional and meaningful spaces. My approach combines spatial
-                planning, material exploration and visual storytelling to
-                create environments that connect with the people who use them.
-              </p>
-
-              <p className="mt-6 max-w-xl leading-relaxed text-smoke">
-                From workplace and hospitality environments to residential
-                interiors, I aim to balance aesthetics, comfort and purpose in
-                every design.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.2} className="mt-10">
-              <Link
-                to="/about"
-                className="link-underline text-[11px] tracking-wide2 text-ink"
-              >
-                DISCOVER MORE
-              </Link>
-            </Reveal>
           </div>
-        </div>
-      </section>
+        )
+      )}
+
+    </motion.div>
+
+  </div>
+
+</section>
+
 
       {/* Contact preview */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 text-center md:px-12 md:py-40">
