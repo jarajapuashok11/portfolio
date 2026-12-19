@@ -57,23 +57,47 @@ export default function Home() {
       INTERIOR DESIGN PORTFOLIO
     </p>
 
-    <h1 className="font-serif text-4xl leading-tight md:text-6xl">
-      Interior <span className="text-[#c9ad8c]">· Workplace</span> ·
-      <br className="hidden md:block" /> Hospitality
-    </h1>
+    
+<motion.h1
+  initial={{ opacity: 0, y: 35 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{
+    duration: 1.2,
+    delay: 0.3,
+    ease: [0.22, 1, 0.36, 1],
+  }}
+  className="font-serif text-4xl leading-tight md:text-6xl text-white"
+>
+  Interior ·{' '}
+  <motion.span
+    initial={{ opacity: 0, y: 20 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 1, delay: 0.8 }}
+    className="inline-block text-[#C8102E]"
+  >
+    Workplace
+  </motion.span>
+  {' '}· Hospitality
+</motion.h1>
 
-    <p className="mt-5 text-xs tracking-[0.2em]">
-      SPACES DESIGNED FOR PEOPLE, WELLBEING AND PRODUCTIVITY
-    </p>
+
+    <motion.p
+  initial={{ opacity: 0 }}
+  animate={{ opacity: 1 }}
+  transition={{ duration: 1.2, delay: 1.2 }}
+  className="mt-5 text-xs tracking-[0.2em] text-white"
+>
+  SPACES DESIGNED FOR PEOPLE, WELLBEING AND PRODUCTIVITY
+</motion.p>
   </div>
 
   {/* Name - bottom left */}
   <div className="absolute bottom-10 left-6 text-white md:bottom-12 md:left-24">
     <p className="text-lg tracking-[0.3em]">
-      ANUSHA MARRIPATI
+      ESHWAR GOSANGI
     </p>
     <p className="mt-2 text-sm tracking-[0.25em] text-[#c9ad8c]">
-      MA INTERIOR DESIGN
+      INTERIOR DESIGNER
     </p>
   </div>
 
