@@ -179,6 +179,134 @@ const CAPTIONS = {
   ],
 };
 
+function TechnicalDesignSlideshow() {
+  const [active, setActive] = useState(0);
+
+  const details = [
+    {
+      title: 'General Arrangement Plan',
+      text: 'The overall spatial organisation of the proposed workplace, showing functional zones, circulation routes and the relationship between different areas.',
+    },
+    {
+      title: 'Furniture Layout Plan',
+      text: 'The furniture arrangement demonstrates the positioning of workstations, private booths, collaborative spaces and shared facilities.',
+    },
+    {
+      title: 'Interior Elevations',
+      text: 'Interior elevations communicate the proposed finishes, furniture details, storage elements and architectural features.',
+    },
+    {
+      title: 'Sectional Drawings',
+      text: 'Sectional drawings illustrate spatial heights, ceiling treatments and the relationship between the existing building structure and proposed interiors.',
+    },
+    {
+      title: 'Lighting Layout',
+      text: 'The lighting layout identifies ambient, task and accent lighting to support visual comfort and different workplace activities.',
+    },
+  ];
+
+  const total = IMAGES.technical.length;
+  const current = details[active % details.length];
+  const imageFirst = active % 2 === 1;
+
+  const next = () => setActive((v) => (v + 1) % total);
+  const previous = () => setActive((v) => (v - 1 + total) % total);
+
+  if (total === 0) return null;
+
+  return (
+    <div className="border border-white/10 bg-[#111111]">
+      <div className="grid grid-cols-1 md:grid-cols-2">
+
+        {/* CONTEXT */}
+        <div className={`flex min-h-[350px] items-center p-8 md:p-12 ${
+          imageFirst ? 'md:order-2' : 'md:order-1'
+        }`}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
+                Technical Drawing — {String(active + 1).padStart(2, '0')}
+              </p>
+
+              <h3 className="mt-6 font-serif text-3xl font-light leading-tight md:text-5xl">
+                {current.title}
+              </h3>
+
+              <p className="mt-6 max-w-lg text-sm font-light leading-[1.9] text-white/65">
+                {current.text}
+              </p>
+
+              <div className="mt-8 h-px w-16 bg-[#C8102E]" />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        {/* IMAGE */}
+        <div className={`relative aspect-[4/3] overflow-hidden bg-[#090909] md:aspect-auto md:min-h-[480px] ${
+          imageFirst ? 'md:order-1' : 'md:order-2'
+        }`}>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={IMAGES.technical[active]}
+              src={IMAGES.technical[active]}
+              alt={current.title}
+              className="absolute inset-0 h-full w-full object-contain"
+              initial={{ opacity: 0, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            />
+          </AnimatePresence>
+        </div>
+
+      </div>
+
+      {/* SLIDESHOW CONTROLS */}
+      <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/10 px-6 py-5 md:px-10">
+        <p className="text-[10px] tracking-[0.25em] text-white/50">
+          DRAWING {String(active + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={previous}
+            aria-label="Previous drawing"
+            className="grid h-10 w-10 place-items-center border border-white/30 text-white hover:bg-[#C8102E]"
+          >
+            ←
+          </button>
+          <button
+            onClick={next}
+            aria-label="Next drawing"
+            className="grid h-10 w-10 place-items-center border border-white/30 text-white hover:bg-[#C8102E]"
+          >
+            →
+          </button>
+        </div>
+
+        <div className="flex gap-2">
+          {IMAGES.technical.map((src, i) => (
+            <button
+              key={src + i}
+              onClick={() => setActive(i)}
+              aria-label={`Show drawing ${i + 1}`}
+              className={`h-1.5 transition-all ${
+                active === i ? 'w-9 bg-[#C8102E]' : 'w-4 bg-white/30'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Project() {
   const [lightboxSet, setLightboxSet] = useState<string[]>([]);
   const lightbox = useLightbox(lightboxSet);
@@ -353,22 +481,18 @@ export default function Project() {
       </section>
 
       {/* 09 — Technical Design */}
-      <section className="border-t border-white/10 bg-[#111111] text-white">
-        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-          <SectionHeading number="09" title="TECHNICAL DESIGN." intro="General arrangement plans, furniture layouts, elevations, sections and lighting layouts. Click any drawing to view it at full size." />
-          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-            {IMAGES.technical.map((src, i) => (
-              <FadeIn key={src + i} delay={(i % 2) * 0.1} className={i === 0 ? 'md:col-span-2' : undefined}>
-                <button onClick={() => open(IMAGES.technical, i)} className="group block w-full text-left">
-                  <div className={`img-zoom ${i === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'} overflow-hidden`}>
-                    <img src={src} alt="Technical drawing" className="h-full w-full object-cover" />
-                  </div>
-                </button>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
+<section className="border-t border-white/10 bg-[#111111] text-white">
+  <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+    <SectionHeading
+      number="09"
+      title="TECHNICAL DESIGN."
+      intro="A closer look at the technical drawings that translate the design proposal into a functional interior."
+    />
+    <FadeIn>
+      <TechnicalDesignSlideshow />
+    </FadeIn>
+  </div>
+</section>
 
       {/* 10 — Final Gallery */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
