@@ -18,8 +18,8 @@ function ProjectHero() {
         src="/btd-background.mp4"
         autoPlay muted loop playsInline preload="auto"
       />
-      <div className="absolute inset-0 bg-[#090909]/75" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#090909] via-[#090909]/30 to-black/20" />
+      <div className="absolute inset-0 bg-[#090909]/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-16 text-white md:px-12 md:pb-24">
         <FadeIn>
           <img src="/images/btd-logo.png" alt="Behind The Desk BTD logo" className="mb-8 h-24 w-auto object-contain object-left md:h-32" />
