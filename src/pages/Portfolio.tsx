@@ -102,53 +102,111 @@ const FINAL_SPACES = [
   { title: 'Waiting Lounge & Reception', detail: 'A calm arrival sequence that welcomes visitors into the building.', image: SPACES[0].image },
 ];
 
+
 function FinalSpatialSlideshow() {
   const [active, setActive] = useState(0);
   const current = FINAL_SPACES[active];
-  const next = () => setActive((value) => (value + 1) % FINAL_SPACES.length);
-  const previous = () => setActive((value) => (value - 1 + FINAL_SPACES.length) % FINAL_SPACES.length);
+  const imageFirst = active % 2 === 1;
+
+  const next = () => setActive((v) => (v + 1) % FINAL_SPACES.length);
+  const previous = () =>
+    setActive((v) => (v - 1 + FINAL_SPACES.length) % FINAL_SPACES.length);
 
   return (
-    <div className="relative overflow-hidden border border-white/10 bg-[#111]">
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#171717] md:aspect-[21/10]">
-        <AnimatePresence mode="wait">
-          <motion.img
-            key={current.image}
-            src={current.image}
-            alt={current.title}
-            className="absolute inset-0 h-full w-full object-cover"
-            initial={{ opacity: 0, scale: 1.025 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.99 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          />
-        </AnimatePresence>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" />
-        <div className="absolute bottom-5 left-5 text-[10px] tracking-[0.25em] text-white/70 md:bottom-8 md:left-8">SPACE {String(active + 1).padStart(2, '0')} / {String(FINAL_SPACES.length).padStart(2, '0')}</div>
-        <div className="absolute bottom-5 right-5 flex gap-2 md:bottom-8 md:right-8">
-          <button onClick={previous} aria-label="Previous space" className="grid h-11 w-11 place-items-center border border-white/50 bg-black/30 text-white transition-colors hover:bg-[#C8102E]">←</button>
-          <button onClick={next} aria-label="Next space" className="grid h-11 w-11 place-items-center border border-white/50 bg-black/30 text-white transition-colors hover:bg-[#C8102E]">→</button>
-        </div>
-      </div>
-      <div className="grid gap-8 px-6 py-7 md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-9">
-        <div>
-          <p className="text-[10px] uppercase tracking-[0.35em] text-[#C8102E]">Final spatial design</p>
+    <div className="border border-white/10 bg-[#111111]">
+
+      <div className="grid grid-cols-1 md:grid-cols-2">
+
+        {/* CONTEXT */}
+        <div className={`flex min-h-[350px] items-center p-8 md:p-12 ${
+          imageFirst ? 'md:order-2' : 'md:order-1'
+        }`}>
           <AnimatePresence mode="wait">
-            <motion.div key={current.title} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4 }}>
-              <h3 className="mt-3 font-serif text-3xl font-light text-white md:text-5xl">{current.title}</h3>
-              <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">{current.detail}</p>
+            <motion.div
+              key={current.title}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.4 }}
+            >
+              <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
+                Final Spatial Design — {String(active + 1).padStart(2, '0')}
+              </p>
+
+              <h3 className="mt-6 font-serif text-3xl font-light leading-tight text-white md:text-5xl">
+                {current.title}
+              </h3>
+
+              <p className="mt-6 max-w-lg text-sm font-light leading-[1.9] text-white/65">
+                {current.detail}
+              </p>
+
+              <div className="mt-8 h-px w-16 bg-[#C8102E]" />
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="flex flex-wrap gap-2" aria-label="Choose a space">
-          {FINAL_SPACES.map((space, index) => (
-            <button key={space.title} onClick={() => setActive(index)} aria-label={`Show ${space.title}`} aria-current={active === index ? 'true' : undefined} className={`h-1.5 transition-all duration-500 ${active === index ? 'w-10 bg-[#C8102E]' : 'w-5 bg-[#111111]/25 hover:bg-[#111111]/60'}`} />
+
+        {/* IMAGE */}
+        <div className={`relative aspect-[4/3] overflow-hidden bg-[#090909] md:aspect-auto md:min-h-[480px] ${
+          imageFirst ? 'md:order-1' : 'md:order-2'
+        }`}>
+          <AnimatePresence mode="wait">
+            <motion.img
+              key={current.image}
+              src={current.image}
+              alt={current.title}
+              className="absolute inset-0 h-full w-full object-cover"
+              initial={{ opacity: 0, scale: 1.025 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.55 }}
+            />
+          </AnimatePresence>
+        </div>
+
+      </div>
+
+      {/* SLIDESHOW CONTROLS */}
+      <div className="flex flex-wrap items-center justify-between gap-5 border-t border-white/10 px-6 py-5 md:px-10">
+        <p className="text-[10px] tracking-[0.25em] text-white/50">
+          SPACE {String(active + 1).padStart(2, '0')} / {String(FINAL_SPACES.length).padStart(2, '0')}
+        </p>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={previous}
+            aria-label="Previous space"
+            className="grid h-10 w-10 place-items-center border border-white/30 text-white hover:bg-[#C8102E]"
+          >
+            ←
+          </button>
+          <button
+            onClick={next}
+            aria-label="Next space"
+            className="grid h-10 w-10 place-items-center border border-white/30 text-white hover:bg-[#C8102E]"
+          >
+            →
+          </button>
+        </div>
+
+        <div className="flex gap-2">
+          {FINAL_SPACES.map((space, i) => (
+            <button
+              key={space.title}
+              onClick={() => setActive(i)}
+              aria-label={`Show ${space.title}`}
+              className={`h-1.5 transition-all ${
+                active === i ? 'w-9 bg-[#C8102E]' : 'w-4 bg-white/30'
+              }`}
+            />
           ))}
         </div>
       </div>
+
     </div>
   );
 }
+
 
 const CAPTIONS = {
   history: [
