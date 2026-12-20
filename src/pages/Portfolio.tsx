@@ -191,14 +191,55 @@ export default function Project() {
     <main className="bg-[#090909] text-white">
       {lightbox.element}
       <ProjectHero />
+      <img
+  src="/images/btd-logo.png"
+  alt="Behind the Desk logo"
+  className="w-24 md:w-32 h-auto object-contain"
+/>
+      
+{/* 01 — Introduction */}
+<section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-      {/* 01 — Introduction */}
-      <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-        <SectionHeading
-          number="01"
-          title="PROJECT INTRODUCTION."
-          intro="Behind The Desk represents the idea that a workplace is more than desks, screens and daily tasks. It explores the people, emotions, experiences and wellbeing behind professional life. The design intent is to transform the historic Old Fire Station into a contemporary workplace that supports focus, collaboration, creativity and restoration — primarily for architects, interior designers, creative professionals, freelancers, start-ups and small teams."
+    {/* LEFT — PROJECT CONTENT */}
+    <div>
+      <SectionHeading
+        number="01"
+        title="PROJECT INTRODUCTION."
+        intro="Behind The Desk explores how a workplace can support the people, emotions and wellbeing behind professional life. The proposal transforms Coventry's historic Old Fire Station into a contemporary co-working environment for architects, interior designers and creative professionals."
+      />
+
+      <dl className="grid grid-cols-2 gap-6 border-t border-charcoal/10 pt-8">
+        {[
+          ['Location', 'Old Fire Station, Coventry, UK'],
+          ['Area', '302 sqm'],
+          ['Year', '2026'],
+          ['Type', 'Co-working / Adaptive Reuse'],
+        ].map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-[11px] uppercase tracking-[0.2em] text-charcoal/40">
+              {label}
+            </dt>
+            <dd className="mt-2 text-sm font-light">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    {/* RIGHT — IMAGE */}
+    <FadeIn delay={0.2}>
+      <div className="h-[350px] md:h-[520px] overflow-hidden">
+        <img
+          src="/images/section-01-old-fire-station.png"
+          alt="Old Fire Station Coventry architectural collage"
+          className="w-full h-full object-cover"
         />
+      </div>
+    </FadeIn>
+
+  </div>
+</section>
+
         <FadeIn>
           <button onClick={() => open([SPACES[12].image])} className="block w-full">
             <div className="img-zoom aspect-[21/9] overflow-hidden">
