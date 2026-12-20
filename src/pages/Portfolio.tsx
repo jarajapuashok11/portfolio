@@ -22,7 +22,7 @@ function ProjectHero() {
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-16 text-white md:px-12 md:pb-24">
         <FadeIn>
-          <img src="/images/btd-logo.png" alt="Behind The Desk BTD logo" className="mb-8 h-24 w-auto object-contain object-left md:h-32" />
+          <img src="/btd-logo.png" alt="Behind The Desk BTD logo" className="mb-8 h-24 w-auto object-contain object-left md:h-32" />
           <p className="text-[11px] uppercase tracking-[0.3em] font-light text-white/65">
             Old Fire Station, Hales Street, Coventry, CV1 1JA — 302 sqm — 2026
           </p>
@@ -92,14 +92,14 @@ function Gallery({
 }
 
 const FINAL_SPACES = [
-  { title: 'Private Working Booths', detail: 'Enclosed settings for focused work and acoustic privacy.', image: '/images/final-space-01.jpg' },
-  { title: 'Social Interaction Zone', detail: 'A relaxed setting for informal exchange and connection.', image: '/images/final-space-02.jpg' },
-  { title: 'Concentration Zone', detail: 'A quieter work setting designed to support sustained focus.', image: '/images/final-space-03.jpg' },
-  { title: 'Café', detail: 'A welcoming social anchor within the co-working environment.', image: '/images/final-space-04.jpg' },
-  { title: 'Material & Book Gallery', detail: 'A curated resource space for material discovery and reference.', image: '/images/final-space-05.jpg' },
-  { title: 'Meeting Room', detail: 'A dedicated place for team discussions and client conversations.', image: '/images/final-space-06.jpg' },
-  { title: 'Model-Making Room', detail: 'A practical creative space for testing ideas and making physical models.', image: '/images/final-space-07.jpg' },
-  { title: 'Waiting Lounge & Reception', detail: 'A calm arrival sequence that welcomes visitors into the building.', image: '/images/final-space-08.jpg' },
+  { title: 'Private Working Booths', detail: 'Enclosed settings for focused work and acoustic privacy.', image: SPACES[3].image },
+  { title: 'Social Interaction Zone', detail: 'A relaxed setting for informal exchange and connection.', image: SPACES[5].image },
+  { title: 'Concentration Zone', detail: 'A quieter work setting designed to support sustained focus.', image: SPACES[7].image },
+  { title: 'Café', detail: 'A welcoming social anchor within the co-working environment.', image: SPACES[6].image },
+  { title: 'Material & Book Gallery', detail: 'A curated resource space for material discovery and reference.', image: SPACES[11].image },
+  { title: 'Meeting Room', detail: 'A dedicated place for team discussions and client conversations.', image: SPACES[4].image },
+  { title: 'Model-Making Room', detail: 'A practical creative space for testing ideas and making physical models.', image: SPACES[8].image },
+  { title: 'Waiting Lounge & Reception', detail: 'A calm arrival sequence that welcomes visitors into the building.', image: SPACES[0].image },
 ];
 
 function FinalSpatialSlideshow() {
@@ -191,80 +191,44 @@ export default function Project() {
     <main className="bg-[#090909] text-white">
       {lightbox.element}
       <ProjectHero />
-      <img
-  src="/images/btd-logo.png"
-  alt="Behind the Desk logo"
-  className="w-24 md:w-32 h-auto object-contain"
-/>
-      
-{/* 01 — Introduction */}
-<section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
 
-    {/* LEFT — PROJECT CONTENT */}
-    <div>
-      <SectionHeading
-        number="01"
-        title="PROJECT INTRODUCTION."
-        intro="Behind The Desk explores how a workplace can support the people, emotions and wellbeing behind professional life. The proposal transforms Coventry's historic Old Fire Station into a contemporary co-working environment for architects, interior designers and creative professionals."
-      />
+      {/* 01 — Introduction */}
+      <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+        <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-2">
+          {/* LEFT — PROJECT CONTENT */}
+          <div>
+            <SectionHeading
+              number="01"
+              title="PROJECT INTRODUCTION."
+              intro="Behind The Desk explores how a workplace can support the people, emotions and wellbeing behind professional life. The proposal transforms Coventry's historic Old Fire Station into a contemporary co-working environment for architects, interior designers and creative professionals."
+            />
 
-      <dl className="grid grid-cols-2 gap-6 border-t border-charcoal/10 pt-8">
-        {[
-          ['Location', 'Old Fire Station, Coventry, UK'],
-          ['Area', '302 sqm'],
-          ['Year', '2026'],
-          ['Type', 'Co-working / Adaptive Reuse'],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-charcoal/40">
-              {label}
-            </dt>
-            <dd className="mt-2 text-sm font-light">{value}</dd>
+            <dl className="grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
+              {[
+                ['Location', 'Old Fire Station, Coventry, UK'],
+                ['Area', '302 sqm'],
+                ['Year', '2026'],
+                ['Type', 'Co-working / Adaptive Reuse'],
+              ].map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-[11px] uppercase tracking-[0.2em] text-white/40">{label}</dt>
+                  <dd className="mt-2 text-sm font-light">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        ))}
-      </dl>
-    </div>
 
-    {/* RIGHT — IMAGE */}
-    <FadeIn delay={0.2}>
-      <div className="h-[350px] md:h-[520px] overflow-hidden">
-        <img
-          src="/images/section-01-old-fire-station.png"
-          alt="Old Fire Station Coventry architectural collage"
-          className="w-full h-full object-cover"
-        />
-      </div>
-    </FadeIn>
-
-  
-
-        <FadeIn>
-          <button onClick={() => open([SPACES[12].image])} className="block w-full">
-            <div className="img-zoom aspect-[21/9] overflow-hidden">
+          {/* RIGHT — IMAGE */}
+          <FadeIn delay={0.2}>
+            <div className="h-[350px] overflow-hidden md:h-[520px]">
               <img
-                src={SPACES[12].image}
-                alt="Final interior render — workstations"
+                src="/section-01-old-fire-station.png"
+                alt="Old Fire Station Coventry architectural collage"
                 className="h-full w-full object-cover"
               />
             </div>
-          </button>
-        </FadeIn>
-        <FadeIn delay={0.15}>
-          <dl className="mt-12 grid grid-cols-2 gap-8 border-t border-white/10 pt-10 md:grid-cols-4">
-            {[
-              ['Location', 'Old Fire Station, Coventry, UK'],
-              ['Area', '302 sqm'],
-              ['Year', '2026'],
-              ['Type', 'Co-working / Adaptive Reuse'],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-[11px] uppercase tracking-[0.25em] text-white/40 font-light">{label}</dt>
-                <dd className="mt-3 text-sm font-light leading-relaxed">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </FadeIn>
+          </FadeIn>
+        </div>
       </section>
 
       {/* 02 — Building History */}
