@@ -237,8 +237,7 @@ export default function Project() {
       </div>
     </FadeIn>
 
-  </div>
-</section>
+  
 
         <FadeIn>
           <button onClick={() => open([SPACES[12].image])} className="block w-full">
