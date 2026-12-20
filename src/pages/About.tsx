@@ -6,48 +6,12 @@ import Reveal from '@/components/Reveal';
 import { landscape, portrait } from '@/lib/photos';
 import { site } from '@/lib/site';
 
-const specialisations = [
-  'Interior Architecture & Spatial Planning',
-  'Workplace & Commercial Interior Design',
-  'Hospitality & Retail Environments',
-  'Adaptive Reuse & Heritage Interiors',
-  'Material, Lighting & Furniture Design',
-  '3D Visualisation & Presentation',
-];
-
 const experience = [
   {
     year: 'DEC 2024 — MAY 2025',
     role: 'Junior Interior Designer',
     company: 'IM Constructions — India',
     note: 'Worked on residential and commercial interior projects, contributing to client discussions, site coordination, technical drawings and 3D visualisations in collaboration with Triquetra Architects.',
-  },
-];
-
-const selectedProjects = [
-  {
-    number: '01',
-    title: 'BEHIND THE DESK',
-    category: 'Workplace / Adaptive Reuse',
-    location: 'Old Fire Station, Coventry, UK',
-    description:
-      'An adaptive reuse proposal transforming the historic Old Fire Station into a wellbeing-focused co-working environment for architects, interior designers and creative professionals. The project explores how spatial planning can balance concentration, collaboration, privacy and restoration.',
-  },
-  {
-    number: '02',
-    title: 'COMMERCIAL INTERIORS',
-    category: 'Commercial / Workplace',
-    location: 'India',
-    description:
-      'Exploration of functional commercial environments through spatial organisation, material selection, furniture planning and interior visualisation.',
-  },
-  {
-    number: '03',
-    title: 'RESIDENTIAL INTERIORS',
-    category: 'Residential Design',
-    location: 'India',
-    description:
-      'Residential interior projects focused on practical layouts, material combinations, furniture detailing and creating comfortable living environments.',
   },
 ];
 
@@ -164,108 +128,8 @@ export default function About() {
         </div>
       </section>
 
-      {/* DESIGN PHILOSOPHY */}
-      <section className="mt-24 grid grid-cols-1 gap-12 md:mt-36 md:grid-cols-12">
-
-        <Reveal className="md:col-span-4">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
-            DESIGN PHILOSOPHY
-          </p>
-
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="mt-4 font-serif text-3xl leading-tight text-white md:text-4xl"
-          >
-            Beyond aesthetics. Designed with purpose.
-          </motion.h2>
-        </Reveal>
-
-        <div className="md:col-span-7 md:col-start-6">
-
-          <Reveal>
-            <p className="max-w-2xl leading-relaxed text-white/60">
-              I believe successful interior design goes beyond appearance.
-              It is about understanding the purpose of a space, the people
-              who use it and the relationship between form and function.
-            </p>
-
-            <p className="mt-6 max-w-2xl leading-relaxed text-white/60">
-              My design process considers spatial organisation, material
-              character, lighting quality, furniture and environmental
-              comfort. I aim to create spaces that are practical, visually
-              coherent and responsive to the needs of their users.
-            </p>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-2 gap-6 md:grid-cols-3">
-            {[
-              'Function',
-              'Materiality',
-              'Spatial Experience',
-              'Lighting',
-              'Detailing',
-              'Wellbeing',
-            ].map((item, i) => (
-              <Reveal key={item} delay={i * 0.05}>
-                <div className="border-t border-white/10 py-4 transition-colors duration-300 hover:border-[#C8102E]">
-                  <span className="text-[10px] text-[#C8102E]">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-
-                  <p className="mt-3 font-serif text-lg text-white">
-                    {item}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* SPECIALISATIONS */}
-      <section className="mt-24 grid grid-cols-1 gap-12 md:mt-36 md:grid-cols-12">
-
-        <Reveal className="md:col-span-4">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
-            AREAS OF INTEREST
-          </p>
-
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="mt-4 font-serif text-3xl leading-tight text-white md:text-4xl"
-          >
-            Exploring different dimensions of interior design.
-          </motion.h2>
-        </Reveal>
-
-        <div className="md:col-span-7 md:col-start-6">
-          {specialisations.map((item, i) => (
-            <Reveal key={item} delay={i * 0.05}>
-              <div className="group flex items-baseline gap-6 border-b border-white/10 py-5 transition-colors duration-300 hover:border-[#C8102E]">
-
-                <span className="text-[10px] tracking-wide2 text-[#C8102E]">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-
-                <p className="font-serif text-xl text-white transition-transform duration-300 group-hover:translate-x-2 md:text-2xl">
-                  {item}
-                </p>
-
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* PROFESSIONAL EXPERIENCE */}
-      <section className="mt-24 grid grid-cols-1 gap-12 md:mt-36 md:grid-cols-12">
+      <section className="mt-24 grid grid-cols-1 gap-12 border-t border-white/10 pt-16 md:mt-36 md:grid-cols-12 md:pt-24">
 
         <Reveal className="md:col-span-4">
           <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
@@ -373,60 +237,6 @@ export default function About() {
             </div>
           </Reveal>
 
-        </div>
-      </section>
-
-      {/* SELECTED PROJECTS */}
-      <section className="mt-24 md:mt-36">
-
-        <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-[#C8102E]">
-            SELECTED WORK
-          </p>
-
-          <motion.h2
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="mt-4 font-serif text-3xl text-white md:text-5xl"
-          >
-            A selection of design explorations.
-          </motion.h2>
-        </Reveal>
-
-        <div className="mt-12">
-          {selectedProjects.map((project, i) => (
-            <Reveal key={project.number} delay={i * 0.05}>
-              <div className="group grid grid-cols-1 gap-4 border-b border-white/10 py-8 transition-colors duration-300 hover:border-[#C8102E] md:grid-cols-12 md:items-start md:gap-8">
-
-                <p className="text-[10px] tracking-wide2 text-[#C8102E] md:col-span-1">
-                  {project.number}
-                </p>
-
-                <div className="md:col-span-4">
-                  <h3 className="font-serif text-2xl text-white transition-transform duration-300 group-hover:translate-x-2 md:text-3xl">
-                    {project.title}
-                  </h3>
-
-                  <p className="mt-2 text-[10px] uppercase tracking-wide2 text-white/40">
-                    {project.category}
-                  </p>
-                </div>
-
-                <div className="md:col-span-6 md:col-start-7">
-                  <p className="text-xs text-white/40">
-                    {project.location}
-                  </p>
-
-                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/60">
-                    {project.description}
-                  </p>
-                </div>
-
-              </div>
-            </Reveal>
-          ))}
         </div>
       </section>
 
