@@ -9,89 +9,98 @@ export interface Space {
 export const SPACES: Space[] = [
   {
     name: 'Arrival & Welcome',
-    description: 'The entrance keeps the fire-station scale intact — original brick, warm timber and a single reception desk under the arched opening.',
+    description:
+      'The entrance keeps the fire-station scale intact — original brick, warm timber and a single reception desk under the arched opening.',
     image: '/images/section-06-final-spaces/space-01.png',
     aspect: 'landscape',
   },
   {
     name: 'The Waiting Lounge',
-    description: 'A soft threshold between the city and the studio. Low seating, warm white light and the original stone detailing left exposed.',
+    description:
+      'A soft threshold between the city and the studio. Low seating, warm white light and the original stone detailing left exposed.',
     image: '/images/section-06-final-spaces/space-02.png',
     aspect: 'landscape',
   },
   {
     name: 'Creation Station',
-    description: 'The model-making room: durable surfaces, task lighting at 4000K and open shelving for works in progress.',
+    description:
+      'The model-making room: durable surfaces, task lighting at 4000K and open shelving for works in progress.',
     image: '/images/section-06-final-spaces/space-03.png',
     aspect: 'landscape',
   },
   {
     name: 'Private Booths',
-    description: 'Enclosed focus rooms for deep work — acoustic linings, dimmable warm light and views back into the main hall.',
+    description:
+      'Enclosed focus rooms for deep work — acoustic linings, dimmable warm light and views back into the main hall.',
     image: '/images/section-06-final-spaces/space-04.png',
     aspect: 'landscape',
   },
   {
     name: 'Collaboration Tables',
-    description: 'Long shared tables under the glass-roof bay, where group work happens in full daylight.',
+    description:
+      'Long shared tables under the glass-roof bay, where group work happens in full daylight.',
     image: '/images/section-06-final-spaces/space-05.png',
     aspect: 'landscape',
   },
   {
     name: 'Interaction Zone',
-    description: 'An informal, colourful corner for conversation and unplanned exchange between teams.',
+    description:
+      'An informal, colourful corner for conversation and unplanned exchange between teams.',
     image: '/images/section-06-final-spaces/space-06.png',
     aspect: 'landscape',
   },
   {
     name: 'The Café',
-    description: 'A social anchor at the heart of the plan — warm white light, timber counters and seating that spills into the lounge.',
+    description:
+      'A social anchor at the heart of the plan — warm white light, timber counters and seating that spills into the lounge.',
     image: '/images/section-06-final-spaces/space-07.png',
     aspect: 'portrait',
   },
   {
     name: 'Quiet Studio',
-    description: 'Desk space for concentrated individual work, arranged in layered terraces inspired by the TerraForm concept.',
+    description:
+      'Desk space for concentrated individual work, arranged in layered terraces inspired by the TerraForm concept.',
     image: '/images/section-06-final-spaces/space-08.png',
     aspect: 'landscape',
   },
   {
     name: 'Model-Making Room',
-    description: 'A workshop space equipped for physical modelling, with hard-wearing finishes and generous ventilation.',
+    description:
+      'A workshop space equipped for physical modelling, with hard-wearing finishes and generous ventilation.',
     image: '/images/section-06-final-spaces/space-09.png',
     aspect: 'landscape',
   },
   {
     name: 'Display & Showcase',
-    description: 'Grape-red accent lighting marks the display walls where work is presented and celebrated.',
+    description:
+      'Grape-red accent lighting marks the display walls where work is presented and celebrated.',
     image: '/images/section-06-final-spaces/space-10.png',
     aspect: 'landscape',
   },
   {
     name: 'Reading Nook',
-    description: 'A calm corner with layered shelving and stepped seating for rest and informal reading.',
+    description:
+      'A calm corner with layered shelving and stepped seating for rest and informal reading.',
     image: '/images/section-06-final-spaces/space-11.png',
     aspect: 'landscape',
   },
   {
     name: 'Resource Library',
-    description: 'Materials, samples and reference publications stored within reach of every workstation.',
+    description:
+      'Materials, samples and reference publications stored within reach of every workstation.',
     image: '/images/section-06-final-spaces/space-12.png',
     aspect: 'landscape',
   },
   {
     name: 'Final Render — Workstations',
-    description: 'The completed main hall: layered workstations under the original roof structure, lit for both focus and gathering.',
+    description:
+      'The completed main hall: layered workstations under the original roof structure, lit for both focus and gathering.',
     image: '/images/section-06-final-spaces/space-13.png',
     aspect: 'landscape',
   },
 ];
 
 export const IMAGES = {
-  introduction: [
-    '/images/section-01/introduction-01.png',
-  ],
-
   history: [
     '/images/section-02-history/history-01.png',
     '/images/section-02-history/history-02.png',
@@ -122,24 +131,6 @@ export const IMAGES = {
     '/images/section-05-terraform/terraform-04.png',
   ],
 
-  finalSpaces: SPACES.map((space) => space.image),
-
-  materials: [
-    { label: 'Exposed Brick', image: '/images/section-07-materials/material-01.png' },
-    { label: 'Warm Oak', image: '/images/section-07-materials/material-02.png' },
-    { label: 'Polished Concrete', image: '/images/section-07-materials/material-03.png' },
-    { label: 'Blackened Steel', image: '/images/section-07-materials/material-04.png' },
-    { label: 'Linen & Wool', image: '/images/section-07-materials/material-05.png' },
-    { label: 'Grape Red Glass', image: '/images/section-07-materials/material-06.png' },
-  ],
-
-  lighting: [
-    '/images/section-08-lighting/lighting-01.png',
-    '/images/section-08-lighting/lighting-02.png',
-    '/images/section-08-lighting/lighting-03.png',
-    '/images/section-08-lighting/lighting-04.png',
-  ],
-
   technical: [
     '/images/section-09-technical/technical-01.png',
     '/images/section-09-technical/technical-02.png',
@@ -147,10 +138,30 @@ export const IMAGES = {
     '/images/section-09-technical/technical-04.png',
   ],
 
-  gallery: [
-    '/images/section-10-gallery/gallery-01.png',
-    '/images/section-10-gallery/gallery-02.png',
-    '/images/section-10-gallery/gallery-03.png',
-    '/images/section-10-gallery/gallery-04.png',
+  materials: [
+    {
+      label: 'Exposed Brick',
+      image: '/images/section-07-materials/material-01.png',
+    },
+    {
+      label: 'Warm Oak',
+      image: '/images/section-07-materials/material-02.png',
+    },
+    {
+      label: 'Polished Concrete',
+      image: '/images/section-07-materials/material-03.png',
+    },
+    {
+      label: 'Blackened Steel',
+      image: '/images/section-07-materials/material-04.png',
+    },
+    {
+      label: 'Linen & Wool',
+      image: '/images/section-07-materials/material-05.png',
+    },
+    {
+      label: 'Grape Red Glass',
+      image: '/images/section-07-materials/material-06.png',
+    },
   ],
 };

@@ -130,11 +130,48 @@ function Gallery({
 // SECTION 06 — FINAL SPATIAL DESIGN
 // Eight images from section-06-final-spaces.
 
-const FINAL_SPACES = SPACES.map((space) => ({
-  title: space.name,
-  detail: space.description,
-  image: space.image,
-}));
+const FINAL_SPACES = [
+  {
+    title: 'Private Working Booths',
+    detail: 'Enclosed settings for focused work and acoustic privacy.',
+    image: '/images/section-06-final-spaces/space-01.png',
+  },
+  {
+    title: 'Social Interaction Zone',
+    detail: 'A relaxed setting for informal exchange and connection.',
+    image: '/images/section-06-final-spaces/space-02.png',
+  },
+  {
+    title: 'Concentration Zone',
+    detail: 'A quieter work setting designed to support sustained focus.',
+    image: '/images/section-06-final-spaces/space-03.png',
+  },
+  {
+    title: 'Café',
+    detail: 'A welcoming social anchor within the co-working environment.',
+    image: '/images/section-06-final-spaces/space-04.png',
+  },
+  {
+    title: 'Material & Book Gallery',
+    detail: 'A curated resource space for material discovery and reference.',
+    image: '/images/section-06-final-spaces/space-05.png',
+  },
+  {
+    title: 'Meeting Room',
+    detail: 'A dedicated place for team discussions and client conversations.',
+    image: '/images/section-06-final-spaces/space-06.png',
+  },
+  {
+    title: 'Model-Making Room',
+    detail: 'A practical creative space for testing ideas and making physical models.',
+    image: '/images/section-06-final-spaces/space-07.png',
+  },
+  {
+    title: 'Waiting Lounge & Reception',
+    detail: 'A calm arrival sequence that welcomes visitors into the building.',
+    image: '/images/section-06-final-spaces/space-08.png',
+  },
+];
 
 function FinalSpatialSlideshow() {
   const [active, setActive] = useState(0);
@@ -498,19 +535,6 @@ export default function Project() {
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
         <SectionHeading number="08" title="LIGHTING STRATEGY." />
 
-        <div className="mb-20">
-          <Gallery
-            images={IMAGES.lighting}
-            captions={[
-              'Warm white lighting — 3000K',
-              'Task lighting — 4000K',
-              'Ambient lighting strategy',
-              'Accent lighting details',
-            ]}
-            onOpen={(i) => open(IMAGES.lighting, i)}
-          />
-        </div>
-
         <div className="grid gap-12 md:grid-cols-3 md:gap-16">
           {[
             {
@@ -590,16 +614,45 @@ export default function Project() {
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
         <SectionHeading number="10" title="FINAL GALLERY." />
 
-        <Gallery
-          images={IMAGES.gallery}
-          captions={[
-            'Final interior view — 01',
-            'Final interior view — 02',
-            'Final interior view — 03',
-            'Final interior view — 04',
-          ]}
-          onOpen={(i) => open(IMAGES.gallery, i)}
-        />
+        <div className="grid gap-6 md:grid-cols-12 md:gap-10">
+          {SPACES.slice(0, 8).map((space, i) => (
+            <FadeIn
+              key={space.name}
+              delay={(i % 3) * 0.08}
+              className={
+                i % 4 === 0
+                  ? 'md:col-span-7'
+                  : i % 4 === 1
+                  ? 'md:col-span-5'
+                  : 'md:col-span-12'
+              }
+            >
+              <button
+                onClick={() =>
+                  open(
+                    SPACES.slice(0, 8).map((item) => item.image),
+                    i
+                  )
+                }
+                className="group block w-full"
+              >
+                <div
+                  className={`img-zoom overflow-hidden ${
+                    i % 4 === 0 || i % 4 === 1
+                      ? 'aspect-[4/3]'
+                      : 'aspect-[21/9]'
+                  }`}
+                >
+                  <img
+                    src={space.image}
+                    alt={space.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </button>
+            </FadeIn>
+          ))}
+        </div>
       </section>
 
       {/* PROJECT CLOSING */}
