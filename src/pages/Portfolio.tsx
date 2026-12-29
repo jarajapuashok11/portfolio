@@ -347,7 +347,7 @@ export default function Project() {
       </section>
 
       {/* 02 — BUILDING HISTORY */}
-      <section className="border-t border-white/10 bg-[#DADADA] text-white">
+      <section className="border-t border-white/10 bg-[#111111] text-white">
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
           <SectionHeading
             number="02"
