@@ -49,7 +49,7 @@ export default function Home() {
     alt="Interior design portfolio background"
     className="h-full w-full object-cover"
   />
-
+  <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-transparent" />
   <div className="absolute inset-0 bg-white/65" />
 </div>
 
