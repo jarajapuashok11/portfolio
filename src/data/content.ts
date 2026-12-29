@@ -86,10 +86,10 @@ export const IMAGES = {
     '/images/section-09-technical/technical-11.png',
   ],
 
-  // The supplied project did not contain a separate section-10 image set.
-  // These two gallery files are copies of the two actual final-space images.
+  // No separate section-10 image set was supplied; the final gallery reuses
+  // the two final-space images.
   gallery: [
-    '/images/section-10-gallery/gallery-01.png',
-    '/images/section-10-gallery/gallery-02.png',
+    '/images/section-06-final-spaces/space-01.png',
+    '/images/section-06-final-spaces/space-02.png',
   ],
 };
