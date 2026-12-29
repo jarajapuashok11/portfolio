@@ -45,7 +45,6 @@ export const IMAGES = {
     '/images/section-04-development/development-01.png',
     '/images/section-04-development/development-02.png',
     '/images/section-04-development/development-03.png',
-    '/images/section-04-development/development-04.png',
   ],
 
   terraform: [
