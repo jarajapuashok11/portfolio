@@ -43,20 +43,25 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
-        <img
-          src={hero.url}
-          alt={hero.alt}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <div className="absolute inset-0">
+  <img
+    src="/hero.png"
+    alt="Interior design portfolio background"
+    className="h-full w-full object-cover"
+  />
+
+  <div className="absolute inset-0 bg-white/65" />
+</div>
 
         <div className="absolute inset-0 bg-black/20" />
 
         {/* Main heading */}
         <div className="absolute left-6 top-[calc(58%-4cm)] -translate-y-1/2 text-white md:left-24">
           <p className="mb-7 text-xs tracking-[0.25em] text-white/70">
+          
             INTERIOR DESIGN PORTFOLIO
           </p>
-
+       
           <motion.h1
             initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
