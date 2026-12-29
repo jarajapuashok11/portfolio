@@ -146,7 +146,7 @@ export default function Home() {
     <Reveal delay={0.2} className="relative md:col-span-5">
       <div className="relative">
         <img
-          src="/introduction-01.png"
+          src="images/introduction-01.png"
           alt="Interior design architectural composition"
           className="h-[500px] w-full object-cover md:h-[650px]"
         />
@@ -196,7 +196,7 @@ export default function Home() {
 
     <video
       className="block aspect-video h-auto w-full object-cover"
-      src="/portfolio-reel.mp4"
+      src="/btd-background.mp4"
       muted
       loop
       playsInline
