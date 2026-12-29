@@ -1,17 +1,17 @@
 export const site = {
-  name: 'Arjun Mehta',
-  email: 'studio@arjunmehta.com',
-  instagram: 'https://instagram.com/arjunmehta.studio',
-  instagramHandle: '@arjunmehta.studio',
-  location: 'Mumbai, India — available worldwide',
-  tagline: 'Fashion | Editorial | Portraits',
+  name: 'Eshwar Gosangi',
+  profession: 'Interior Designer',
+  email: 'eshwargosangi20@gmail.com',
+  phone: '07721301220',
+  location: 'Watford, London, United Kingdom',
+  tagline: 'Interior Design',
 };
 
 export const enquiries = [
-  'Fashion Photography',
-  'Editorial Photography',
-  'Portrait Sessions',
-  'Commercial Projects',
+  'Interior Design Project',
+  'Workplace Design',
+  'Residential Project',
+  'Commercial Project',
   'Collaborations',
   'Other',
 ];

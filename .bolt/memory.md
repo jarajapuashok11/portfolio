@@ -2,15 +2,15 @@
 
 ## Product intent & audience
 
-- Premium online portfolio for an independent fashion/editorial/portrait photographer; audience is potential clients and collaborators.
+- Premium online portfolio for **Eshwar Gosangi, interior designer** (Watford, London, UK); audience is potential clients and collaborators.
 - Complete multi-page site (Vite + React + Tailwind + Framer Motion + react-router): Home, Portfolio (filterable masonry + lightbox), 9 project pages, About, Contact.
-- Portfolio page rewritten as a "Behind The Desk" architecture project case study (building history, site analysis, design development, "TerraForm" concept, final spaces, technical drawings, material palette) — a pivot toward editorial case-study layouts.
+- Portfolio page written as a "Behind The Desk" architecture/interior case study (building history, site analysis, design development, "TerraForm" concept, final spaces, technical drawings, material palette) — editorial case-study layout style.
 - Contact form persists submissions to Supabase (write-only for visitors); success message after submit.
 
 ## Brand personality & voice
 
 - Luxurious, artistic, editorial; personal and authentic rather than corporate.
-- Placeholder persona "Arjun Mehta" (name, email, Instagram, location) — awaiting real photographer details, managed in the data layer.
+- Real identity confirmed and applied site-wide (name, profession, location, contact details live in the central identity data file). Enquiry categories now fit an interior design practice (Interior Design Project, Workplace Design, Residential, Commercial, Collaborations, Other).
 
 ## Visual design & UX direction
 
@@ -25,14 +25,14 @@
 ## Decisions, constraints & rationale
 
 - Vite + React setup; Tailwind, Framer Motion, react-router installed. `.bolt/prompt` instructions (JSX, Tailwind, lucide-react, `@/` alias) followed throughout.
-- Images are looked up by index/position in the data layer (`data/content`), so missing entries resolve to undefined and crash rendering at runtime. The uploaded image library was once truncated below the counts pages expect; the library was rebuilt to cover every position used, remapped to actual uploaded assets (TerraForm concepts, materials, lighting, development studies, technical drawings, building history). Some slots share the same image since there are more positions than unique uploads — acceptable but flagged.
-- Broken paths into non-existent folders (including the project page's final gallery) were corrected; previously a rewrite also imported modules that didn't exist (`Animations`, `router`, `data/content`, `useLightbox`) — these now exist and the build passes.
-- Typecheck and production build pass cleanly.
+- Identity pivot completed: placeholder photographer persona replaced with real interior-designer identity across identity data layer, Footer, Contact, Home, About, and site metadata (title/sharing preview). No Instagram handle provided — Instagram links were replaced with a phone/email connect block; can be restored in one pass if a handle is supplied.
+- Images are looked up by index/position in the data layer (`data/content`); the image library was rebuilt to cover every position used, remapped to actual uploaded assets (TerraForm concepts, materials, lighting, development studies, technical drawings, building history). Some slots share the same image since there are more positions than unique uploads — acceptable but flagged.
+- Broken paths into non-existent folders were corrected; previously missing modules (`Animations`, `router`, `data/content`, `useLightbox`) now exist; typecheck and production build pass cleanly.
 
 ## Open questions & assumptions
 
-- Real photographer name, email, Instagram, location, biography still needed to replace placeholders.
-- Whether the user will supply their own photography; architecture project currently uses licensed interior/brick-architecture stock imagery. User may want each image slot to show a unique picture or pages rewired to show only available images.
+- No Instagram handle yet — add site-wide in one pass if user provides one.
+- Whether the user will supply their own project photography; architecture case study currently uses licensed interior/brick-architecture stock imagery. User may want unique images per slot or pages rewired to only available images.
 - "Back to all projects" link points to a projects-listing page that doesn't exist yet (falls back to home); a proper projects index may be needed.
 - Enquiry form stores to Supabase; email/notification delivery not yet addressed.
 - Pattern to watch: any page change that indexes beyond the data layer's array length will crash rendering — keep data and page indexes in sync.

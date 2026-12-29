@@ -259,13 +259,8 @@ export default function Home() {
               {site.email}
             </a>
 
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="link-underline text-ink"
-            >
-              {site.instagramHandle}
+            <a href={`tel:${site.phone}`} className="link-underline text-ink">
+              {site.phone}
             </a>
 
             <p>{site.location}</p>

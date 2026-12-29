@@ -12,13 +12,8 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col gap-3 text-sm text-neutral-400">
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noreferrer"
-            className="link-underline w-fit hover:text-white"
-          >
-            Instagram — {site.instagramHandle}
+          <a href={`tel:${site.phone}`} className="link-underline w-fit hover:text-white">
+            {site.phone}
           </a>
           <a href={`mailto:${site.email}`} className="link-underline w-fit hover:text-white">
             {site.email}

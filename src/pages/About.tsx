@@ -262,20 +262,23 @@ export default function About() {
           Creating thoughtful spaces, one idea at a time.
         </motion.h2>
 
-        <a
-          href={site.instagram}
-          target="_blank"
-          rel="noreferrer"
-          className="group mt-8 inline-flex items-center gap-3 text-[11px] tracking-wide2 text-white transition-colors duration-300 hover:text-[#C8102E]"
-        >
-          CONNECT WITH ME
-
-          <ArrowUpRight
-            size={14}
-            strokeWidth={1.5}
-            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </a>
+        <div className="mt-8 flex flex-col items-center gap-3 text-sm text-white/70 md:flex-row md:justify-center md:gap-8">
+          <a
+            href={`mailto:${site.email}`}
+            className="group inline-flex items-center gap-3 text-[11px] tracking-wide2 text-white transition-colors duration-300 hover:text-[#C8102E]"
+          >
+            {site.email.toUpperCase()}
+          </a>
+          <span className="hidden h-1 w-1 rounded-full bg-white/30 md:block" />
+          <a
+            href={`tel:${site.phone}`}
+            className="group inline-flex items-center gap-3 text-[11px] tracking-wide2 text-white transition-colors duration-300 hover:text-[#C8102E]"
+          >
+            {site.phone}
+          </a>
+          <span className="hidden h-1 w-1 rounded-full bg-white/30 md:block" />
+          <p className="text-[11px] tracking-wide2">{site.location.toUpperCase()}</p>
+        </div>
 
       </Reveal>
 

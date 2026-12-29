@@ -163,14 +163,9 @@ export default function Contact() {
                 {site.email}
               </a>
 
-              <p className="eyebrow mt-8">INSTAGRAM</p>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="link-underline mt-4 block text-sm text-ink"
-              >
-                {site.instagramHandle}
+              <p className="eyebrow mt-8">PHONE</p>
+              <a href={`tel:${site.phone}`} className="link-underline mt-4 block text-sm text-ink">
+                {site.phone}
               </a>
 
               <p className="eyebrow mt-8">STUDIO</p>
