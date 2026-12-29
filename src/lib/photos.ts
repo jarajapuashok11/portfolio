@@ -22,7 +22,7 @@ export type Photo = ReturnType<typeof localPhoto>;
 /* Hero + featured */
 export const hero: Photo = localPhoto(
   1001,
-  '/home-hero.png',
+  '/hero.png',
   'Interior design portfolio background',
 );
 
