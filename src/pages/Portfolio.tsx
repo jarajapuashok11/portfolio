@@ -387,11 +387,28 @@ export default function Project() {
             intro="From bubble diagrams and zoning studies to spatial planning and design sketches — the process of giving the brief a shape."
           />
 
-          <Gallery
-            images={IMAGES.designDevelopment}
-            captions={CAPTIONS.development}
-            onOpen={(i) => open(IMAGES.designDevelopment, i)}
+          <div className="grid grid-cols-1 gap-10">
+  {IMAGES.designDevelopment.map((image, i) => (
+    <FadeIn key={image} delay={i * 0.1}>
+      <button
+        onClick={() => open(IMAGES.designDevelopment, i)}
+        className="group block w-full text-left"
+      >
+        <div className="img-zoom aspect-[21/9] w-full overflow-hidden bg-[#171717]">
+          <img
+            src={image}
+            alt={CAPTIONS.development[i] ?? `Design development image ${i + 1}`}
+            className="h-full w-full object-contain"
           />
+        </div>
+
+        <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+          {CAPTIONS.development[i] ?? `Design development image ${i + 1}`}
+        </p>
+      </button>
+    </FadeIn>
+  ))}
+</div>
         </div>
       </section>
 

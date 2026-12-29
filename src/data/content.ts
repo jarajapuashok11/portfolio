@@ -26,7 +26,7 @@ export const SPACES: Space[] = [
 
 export const IMAGES = {
   introduction: [
-    '/images/section-01/introduction-01.png',
+    '/images/introduction-01.png',
   ],
 
   history: [
