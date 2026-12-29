@@ -44,7 +44,7 @@ export default function Home() {
       {/* Hero */}
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
 
-        {/* Background image with translucent grey shade */}
+        {/* Background image with charcoal-grey shade */}
         <div className="absolute inset-0">
           <img
             src="/hero.png"
@@ -52,16 +52,16 @@ export default function Home() {
             className="h-full w-full object-cover"
           />
 
-          {/* Grey glass-style shade across the entire image */}
-          <div className="absolute inset-0 bg-slate-400/25 backdrop-blur-[1px]" />
+          {/* Overall charcoal-grey shade */}
+          <div className="absolute inset-0 bg-[#242424]/35" />
 
-          {/* Subtle gradient to improve foreground text visibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
+          {/* Left-side gradient for foreground text */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
         </div>
 
         {/* Main heading */}
         <div className="absolute left-6 top-[calc(58%-4cm)] -translate-y-1/2 text-white md:left-24">
-          <p className="mb-7 text-xs tracking-[0.25em] text-white/80">
+          <p className="mb-7 text-xs tracking-[0.25em] text-white/85">
             INTERIOR DESIGN PORTFOLIO
           </p>
 
