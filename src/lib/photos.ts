@@ -20,11 +20,15 @@ const localPhoto = p;
 export type Photo = ReturnType<typeof localPhoto>;
 
 /* Hero + featured */
-export const hero: Photo = localPhoto(
-  1001,
-  '/hero.png',
-  'Interior design portfolio background',
-);
+<div className="absolute inset-0">
+  <img
+    src="/hero.png"
+    alt="Interior design portfolio background"
+    className="h-full w-full object-cover"
+  />
+
+  <div className="absolute inset-0 bg-white/65" />
+</div>
 
 /* Portrait images (indices 0–15 all in use) */
 export const portrait: Photo[] = [
