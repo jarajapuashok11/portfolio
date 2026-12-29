@@ -86,11 +86,13 @@ function Gallery({
   images,
   captions,
   onOpen,
+  imageBackground = 'bg-[#171717]',
 }: {
   images: string[];
   captions?: string[];
   onOpen: (i: number) => void;
-}) {
+  imageBackground?: string;
+})  {
   return (
     <div className="grid gap-6 md:grid-cols-2 md:gap-10">
       {images.map((src, i) => (
@@ -106,7 +108,7 @@ function Gallery({
             <div
               className={`img-zoom ${
                 i % 3 === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
-              } overflow-hidden bg-[#171717]`}
+              } overflow-hidden ${imageBackground}`}
             >
               <img
                 src={src}
