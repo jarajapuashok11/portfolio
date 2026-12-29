@@ -146,7 +146,7 @@ export default function Home() {
     <Reveal delay={0.2} className="relative md:col-span-5">
       <div className="relative">
         <img
-          src="/introduction-image.jpg"
+          src="/introduction-01.jpg"
           alt="Interior design architectural composition"
           className="h-[500px] w-full object-cover md:h-[650px]"
         />
