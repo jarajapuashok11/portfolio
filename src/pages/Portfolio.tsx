@@ -34,7 +34,7 @@ function ProjectHero() {
       <div className="absolute inset-x-0 bottom-0 px-6 pb-16 text-white md:px-12 md:pb-24">
         <FadeIn>
           <img
-            src="/images/btd-logo.png"
+            src="/btd-logo.png"
             alt="Behind The Desk BTD logo"
             className="mb-8 h-24 w-auto object-contain object-left md:h-32"
           />
@@ -106,12 +106,12 @@ function Gallery({
             <div
               className={`img-zoom ${
                 i % 3 === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
-              } overflow-hidden`}
+              } overflow-hidden bg-[#171717]`}
             >
               <img
                 src={src}
                 alt={captions?.[i] ?? ''}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
 
@@ -127,63 +127,31 @@ function Gallery({
   );
 }
 
-// SECTION 06 — FINAL SPATIAL DESIGN
-// Eight images from section-06-final-spaces.
+// Reusable slideshow used for Section 06 and Section 09.
+// Each slideshow displays every image in its folder, one image at a time.
+type SlideItem = {
+  title: string;
+  detail: string;
+  image: string;
+};
 
-const FINAL_SPACES = [
-  {
-    title: 'Private Working Booths',
-    detail: 'Enclosed settings for focused work and acoustic privacy.',
-    image: '/images/section-06-final-spaces/space-01.png',
-  },
-  {
-    title: 'Social Interaction Zone',
-    detail: 'A relaxed setting for informal exchange and connection.',
-    image: '/images/section-06-final-spaces/space-02.png',
-  },
-  {
-    title: 'Concentration Zone',
-    detail: 'A quieter work setting designed to support sustained focus.',
-    image: '/images/section-06-final-spaces/space-03.png',
-  },
-  {
-    title: 'Café',
-    detail: 'A welcoming social anchor within the co-working environment.',
-    image: '/images/section-06-final-spaces/space-04.png',
-  },
-  {
-    title: 'Material & Book Gallery',
-    detail: 'A curated resource space for material discovery and reference.',
-    image: '/images/section-06-final-spaces/space-05.png',
-  },
-  {
-    title: 'Meeting Room',
-    detail: 'A dedicated place for team discussions and client conversations.',
-    image: '/images/section-06-final-spaces/space-06.png',
-  },
-  {
-    title: 'Model-Making Room',
-    detail: 'A practical creative space for testing ideas and making physical models.',
-    image: '/images/section-06-final-spaces/space-07.png',
-  },
-  {
-    title: 'Waiting Lounge & Reception',
-    detail: 'A calm arrival sequence that welcomes visitors into the building.',
-    image: '/images/section-06-final-spaces/space-08.png',
-  },
-];
-
-function FinalSpatialSlideshow() {
+function ImageSlideshow({
+  items,
+  eyebrow,
+  counterLabel,
+}: {
+  items: SlideItem[];
+  eyebrow: string;
+  counterLabel: string;
+}) {
   const [active, setActive] = useState(0);
-  const current = FINAL_SPACES[active];
+  const current = items[active];
 
-  const next = () =>
-    setActive((value) => (value + 1) % FINAL_SPACES.length);
-
+  const next = () => setActive((value) => (value + 1) % items.length);
   const previous = () =>
-    setActive(
-      (value) => (value - 1 + FINAL_SPACES.length) % FINAL_SPACES.length
-    );
+    setActive((value) => (value - 1 + items.length) % items.length);
+
+  if (!current) return null;
 
   return (
     <div className="relative overflow-hidden border border-white/10 bg-[#111]">
@@ -193,12 +161,12 @@ function FinalSpatialSlideshow() {
             key={current.image}
             src={current.image}
             alt={current.title}
-            className="absolute inset-0 h-full w-full object-cover"
-            initial={{ opacity: 0, scale: 1.025 }}
+            className="absolute inset-0 h-full w-full object-contain"
+            initial={{ opacity: 0, scale: 1.015 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.99 }}
             transition={{
-              duration: 0.75,
+              duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
           />
@@ -207,22 +175,21 @@ function FinalSpatialSlideshow() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/10" />
 
         <div className="absolute bottom-5 left-5 text-[10px] tracking-[0.25em] text-white/70 md:bottom-8 md:left-8">
-          SPACE {String(active + 1).padStart(2, '0')} /{' '}
-          {String(FINAL_SPACES.length).padStart(2, '0')}
+          {counterLabel} {String(active + 1).padStart(2, '0')} /{' '}
+          {String(items.length).padStart(2, '0')}
         </div>
 
         <div className="absolute bottom-5 right-5 flex gap-2 md:bottom-8 md:right-8">
           <button
             onClick={previous}
-            aria-label="Previous space"
+            aria-label={`Previous ${counterLabel.toLowerCase()}`}
             className="grid h-11 w-11 place-items-center border border-white/50 bg-black/30 text-white transition-colors hover:bg-[#C8102E]"
           >
             ←
           </button>
-
           <button
             onClick={next}
-            aria-label="Next space"
+            aria-label={`Next ${counterLabel.toLowerCase()}`}
             className="grid h-11 w-11 place-items-center border border-white/50 bg-black/30 text-white transition-colors hover:bg-[#C8102E]"
           >
             →
@@ -233,9 +200,8 @@ function FinalSpatialSlideshow() {
       <div className="grid gap-8 px-6 py-7 md:grid-cols-[1fr_auto] md:items-end md:px-10 md:py-9">
         <div>
           <p className="text-[10px] uppercase tracking-[0.35em] text-[#C8102E]">
-            Final spatial design
+            {eyebrow}
           </p>
-
           <AnimatePresence mode="wait">
             <motion.div
               key={current.title}
@@ -247,7 +213,6 @@ function FinalSpatialSlideshow() {
               <h3 className="mt-3 font-serif text-3xl font-light text-white md:text-5xl">
                 {current.title}
               </h3>
-
               <p className="mt-3 max-w-xl text-sm leading-7 text-white/65">
                 {current.detail}
               </p>
@@ -255,12 +220,12 @@ function FinalSpatialSlideshow() {
           </AnimatePresence>
         </div>
 
-        <div className="flex flex-wrap gap-2" aria-label="Choose a space">
-          {FINAL_SPACES.map((space, index) => (
+        <div className="flex max-w-xs flex-wrap gap-2" aria-label={`Choose ${counterLabel.toLowerCase()}`}>
+          {items.map((item, index) => (
             <button
-              key={space.title}
+              key={item.image}
               onClick={() => setActive(index)}
-              aria-label={`Show ${space.title}`}
+              aria-label={`Show ${item.title}`}
               aria-current={active === index ? 'true' : undefined}
               className={`h-1.5 transition-all duration-500 ${
                 active === index
@@ -275,20 +240,28 @@ function FinalSpatialSlideshow() {
   );
 }
 
+const FINAL_SPACES: SlideItem[] = SPACES.map((space) => ({
+  title: space.name,
+  detail: space.description,
+  image: space.image,
+}));
+
+const TECHNICAL_SLIDES: SlideItem[] = IMAGES.technical.map((image, index) => ({
+  title: `Technical Drawing ${String(index + 1).padStart(2, '0')}`,
+  detail: `Technical design image ${index + 1} of ${IMAGES.technical.length}. Use the arrows or slide indicators to view every drawing.`,
+  image,
+}));
+
 const CAPTIONS = {
   history: [
     'Original façade — red brickwork and stone detailing',
     'Arched engine entrances',
     'Decorative architectural features',
-    'Exterior elevation study',
-    'Street elevation',
-    'Arched window detail',
   ],
   site: [
     'Site location map',
     'Site analysis — surrounding context',
     'Building analysis',
-    'Daylight study',
   ],
   development: [
     'Bubble diagrams',
@@ -301,6 +274,14 @@ const CAPTIONS = {
     'Concept sketches',
     'Physical test models',
     'Furniture development',
+  ],
+  lighting: [
+    'Lighting strategy study 01',
+    'Lighting strategy study 02',
+  ],
+  gallery: [
+    'Final spatial view 01',
+    'Final spatial view 02',
   ],
 };
 
@@ -349,15 +330,15 @@ export default function Project() {
           <FadeIn delay={0.2}>
             <button
               onClick={() =>
-                open(['/images/section-01/introduction-01.png'])
+                open(IMAGES.introduction)
               }
               className="block w-full"
             >
               <div className="img-zoom h-[350px] overflow-hidden md:h-[520px]">
                 <img
-                  src="/images/section-01/introduction-01.png"
+                  src={IMAGES.introduction[0]}
                   alt="Old Fire Station Coventry architectural collage"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </button>
@@ -450,12 +431,12 @@ export default function Project() {
                   <div
                     className={`img-zoom ${
                       i === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
-                    } overflow-hidden`}
+                    } overflow-hidden bg-[#171717]`}
                   >
                     <img
                       src={src}
                       alt={CAPTIONS.terraform[i] ?? 'TerraForm design development'}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
 
@@ -487,7 +468,7 @@ export default function Project() {
           </FadeIn>
 
           <FadeIn>
-            <FinalSpatialSlideshow />
+            <ImageSlideshow items={FINAL_SPACES} eyebrow="Final spatial design" counterLabel="SPACE" />
           </FadeIn>
         </div>
       </section>
@@ -513,11 +494,11 @@ export default function Project() {
                   }
                   className="group block w-full text-left"
                 >
-                  <div className="img-zoom aspect-square overflow-hidden">
+                  <div className="img-zoom aspect-square overflow-hidden bg-[#171717]">
                     <img
                       src={m.image}
                       alt={m.label}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
 
@@ -570,6 +551,14 @@ export default function Project() {
             </FadeIn>
           ))}
         </div>
+
+        <div className="mt-16">
+          <Gallery
+            images={IMAGES.lighting}
+            captions={CAPTIONS.lighting}
+            onOpen={(i) => open(IMAGES.lighting, i)}
+          />
+        </div>
       </section>
 
       {/* 09 — TECHNICAL DESIGN */}
@@ -581,78 +570,29 @@ export default function Project() {
             intro="General arrangement plans, furniture layouts, elevations, sections and lighting layouts. Click any drawing to view it at full size."
           />
 
-          <div className="grid gap-6 md:grid-cols-2 md:gap-10">
-            {IMAGES.technical.map((src, i) => (
-              <FadeIn
-                key={src + i}
-                delay={(i % 2) * 0.1}
-                className={i === 0 ? 'md:col-span-2' : undefined}
-              >
-                <button
-                  onClick={() => open(IMAGES.technical, i)}
-                  className="group block w-full text-left"
-                >
-                  <div
-                    className={`img-zoom ${
-                      i === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
-                    } overflow-hidden`}
-                  >
-                    <img
-                      src={src}
-                      alt={`Technical drawing ${i + 1}`}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </button>
-              </FadeIn>
-            ))}
-          </div>
+          <FadeIn>
+            <ImageSlideshow
+              items={TECHNICAL_SLIDES}
+              eyebrow="Technical documentation"
+              counterLabel="DRAWING"
+            />
+          </FadeIn>
         </div>
       </section>
 
       {/* 10 — FINAL GALLERY */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-        <SectionHeading number="10" title="FINAL GALLERY." />
+        <SectionHeading
+          number="10"
+          title="FINAL GALLERY."
+          intro="A closing look at the final spatial proposal."
+        />
 
-        <div className="grid gap-6 md:grid-cols-12 md:gap-10">
-          {SPACES.slice(0, 8).map((space, i) => (
-            <FadeIn
-              key={space.name}
-              delay={(i % 3) * 0.08}
-              className={
-                i % 4 === 0
-                  ? 'md:col-span-7'
-                  : i % 4 === 1
-                  ? 'md:col-span-5'
-                  : 'md:col-span-12'
-              }
-            >
-              <button
-                onClick={() =>
-                  open(
-                    SPACES.slice(0, 8).map((item) => item.image),
-                    i
-                  )
-                }
-                className="group block w-full"
-              >
-                <div
-                  className={`img-zoom overflow-hidden ${
-                    i % 4 === 0 || i % 4 === 1
-                      ? 'aspect-[4/3]'
-                      : 'aspect-[21/9]'
-                  }`}
-                >
-                  <img
-                    src={space.image}
-                    alt={space.name}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </button>
-            </FadeIn>
-          ))}
-        </div>
+        <Gallery
+          images={IMAGES.gallery}
+          captions={CAPTIONS.gallery}
+          onOpen={(i) => open(IMAGES.gallery, i)}
+        />
       </section>
 
       {/* PROJECT CLOSING */}

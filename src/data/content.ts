@@ -1,4 +1,3 @@
-
 export interface Space {
   name: string;
   description: string;
@@ -6,115 +5,40 @@ export interface Space {
   aspect: 'portrait' | 'landscape';
 }
 
+/**
+ * Only list files that currently exist in public/images.
+ * Section 06 contains two final-space images in the supplied project.
+ */
 export const SPACES: Space[] = [
   {
-    name: 'Arrival & Welcome',
-    description:
-      'The entrance keeps the fire-station scale intact — original brick, warm timber and a single reception desk under the arched opening.',
+    name: 'Private Working Booths',
+    description: 'Enclosed settings for focused work and acoustic privacy.',
     image: '/images/section-06-final-spaces/space-01.png',
     aspect: 'landscape',
   },
   {
-    name: 'The Waiting Lounge',
-    description:
-      'A soft threshold between the city and the studio. Low seating, warm white light and the original stone detailing left exposed.',
+    name: 'Social Interaction Zone',
+    description: 'A relaxed setting for informal exchange and connection.',
     image: '/images/section-06-final-spaces/space-02.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Creation Station',
-    description:
-      'The model-making room: durable surfaces, task lighting at 4000K and open shelving for works in progress.',
-    image: '/images/section-06-final-spaces/space-03.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Private Booths',
-    description:
-      'Enclosed focus rooms for deep work — acoustic linings, dimmable warm light and views back into the main hall.',
-    image: '/images/section-06-final-spaces/space-04.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Collaboration Tables',
-    description:
-      'Long shared tables under the glass-roof bay, where group work happens in full daylight.',
-    image: '/images/section-06-final-spaces/space-05.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Interaction Zone',
-    description:
-      'An informal, colourful corner for conversation and unplanned exchange between teams.',
-    image: '/images/section-06-final-spaces/space-06.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'The Café',
-    description:
-      'A social anchor at the heart of the plan — warm white light, timber counters and seating that spills into the lounge.',
-    image: '/images/section-06-final-spaces/space-07.png',
-    aspect: 'portrait',
-  },
-  {
-    name: 'Quiet Studio',
-    description:
-      'Desk space for concentrated individual work, arranged in layered terraces inspired by the TerraForm concept.',
-    image: '/images/section-06-final-spaces/space-08.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Model-Making Room',
-    description:
-      'A workshop space equipped for physical modelling, with hard-wearing finishes and generous ventilation.',
-    image: '/images/section-06-final-spaces/space-09.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Display & Showcase',
-    description:
-      'Grape-red accent lighting marks the display walls where work is presented and celebrated.',
-    image: '/images/section-06-final-spaces/space-10.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Reading Nook',
-    description:
-      'A calm corner with layered shelving and stepped seating for rest and informal reading.',
-    image: '/images/section-06-final-spaces/space-11.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Resource Library',
-    description:
-      'Materials, samples and reference publications stored within reach of every workstation.',
-    image: '/images/section-06-final-spaces/space-12.png',
-    aspect: 'landscape',
-  },
-  {
-    name: 'Final Render — Workstations',
-    description:
-      'The completed main hall: layered workstations under the original roof structure, lit for both focus and gathering.',
-    image: '/images/section-06-final-spaces/space-13.png',
     aspect: 'landscape',
   },
 ];
 
 export const IMAGES = {
+  introduction: [
+    '/images/section-01/introduction-01.png',
+  ],
+
   history: [
     '/images/section-02-history/history-01.png',
     '/images/section-02-history/history-02.png',
     '/images/section-02-history/history-03.png',
-    '/images/section-02-history/history-04.png',
-    '/images/section-02-history/history-05.png',
-    '/images/section-02-history/history-06.png',
   ],
 
   siteAnalysis: [
     '/images/section-03-site-analysis/site-analysis-01.png',
     '/images/section-03-site-analysis/site-analysis-02.png',
     '/images/section-03-site-analysis/site-analysis-03.png',
-    '/images/section-03-site-analysis/site-analysis-04.png',
   ],
 
   designDevelopment: [
@@ -131,6 +55,24 @@ export const IMAGES = {
     '/images/section-05-terraform/terraform-04.png',
   ],
 
+  finalSpaces: SPACES.map((space) => space.image),
+
+  materials: [
+    {
+      label: 'Material Study 01',
+      image: '/images/section-07-materials/material-01.png',
+    },
+    {
+      label: 'Material Study 02',
+      image: '/images/section-07-materials/material-02.png',
+    },
+  ],
+
+  lighting: [
+    '/images/section-08-lighting/lighting-01.png',
+    '/images/section-08-lighting/lighting-02.png',
+  ],
+
   technical: [
     '/images/section-09-technical/technical-01.png',
     '/images/section-09-technical/technical-02.png',
@@ -145,30 +87,10 @@ export const IMAGES = {
     '/images/section-09-technical/technical-11.png',
   ],
 
-  materials: [
-    {
-      label: 'Exposed Brick',
-      image: '/images/section-07-materials/material-01.png',
-    },
-    {
-      label: 'Warm Oak',
-      image: '/images/section-07-materials/material-02.png',
-    },
-    {
-      label: 'Polished Concrete',
-      image: '/images/section-07-materials/material-03.png',
-    },
-    {
-      label: 'Blackened Steel',
-      image: '/images/section-07-materials/material-04.png',
-    },
-    {
-      label: 'Linen & Wool',
-      image: '/images/section-07-materials/material-05.png',
-    },
-    {
-      label: 'Grape Red Glass',
-      image: '/images/section-07-materials/material-06.png',
-    },
+  // The supplied project did not contain a separate section-10 image set.
+  // These two gallery files are copies of the two actual final-space images.
+  gallery: [
+    '/images/section-10-gallery/gallery-01.png',
+    '/images/section-10-gallery/gallery-02.png',
   ],
 };
