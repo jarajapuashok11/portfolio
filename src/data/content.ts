@@ -88,8 +88,8 @@ export const IMAGES = {
 
   // No separate section-10 image set was supplied; the final gallery reuses
   // the two final-space images.
- /* gallery: [
+ /*gallery: [
     '/images/section-06-final-spaces/space-01.png',
     '/images/section-06-final-spaces/space-02.png',
-  ],
-};*/
+  ],*/
+};
