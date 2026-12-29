@@ -86,7 +86,7 @@ function Gallery({
   images,
   captions,
   onOpen,
-  imageBackground = 'bg-[#171717]',
+  imageBackground = 'bg-[#DADADA]',
 }: {
   images: string[];
   captions?: string[];
