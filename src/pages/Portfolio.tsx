@@ -482,9 +482,9 @@ export default function Project() {
             intro="A restrained family of materials — warm, tactile and honest to the building's character."
           />
 
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-10">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
             {IMAGES.materials.map((m, i) => (
-              <FadeIn key={m.label} delay={(i % 3) * 0.1}>
+              <FadeIn key={m.label} delay={i * 0.1}>
                 <button
                   onClick={() =>
                     open(
@@ -494,11 +494,11 @@ export default function Project() {
                   }
                   className="group block w-full text-left"
                 >
-                  <div className="img-zoom aspect-square overflow-hidden bg-[#171717]">
+                  <div className="img-zoom aspect-[16/9] overflow-hidden bg-[#171717]">
                     <img
                       src={m.image}
                       alt={m.label}
-                      className="h-full w-full object-contain"
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                     />
                   </div>
 
@@ -553,11 +553,25 @@ export default function Project() {
         </div>
 
         <div className="mt-16">
-          <Gallery
-            images={IMAGES.lighting}
-            captions={CAPTIONS.lighting}
-            onOpen={(i) => open(IMAGES.lighting, i)}
-          />
+          {IMAGES.lighting.length > 0 && (
+            <FadeIn>
+              <button
+                onClick={() => open(IMAGES.lighting, 0)}
+                className="group block w-full text-left"
+              >
+                <div className="img-zoom aspect-[21/9] overflow-hidden bg-[#171717]">
+                  <img
+                    src={IMAGES.lighting[0]}
+                    alt={CAPTIONS.lighting[0] ?? 'Lighting strategy study'}
+                    className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.01]"
+                  />
+                </div>
+                <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                  {CAPTIONS.lighting[0]}
+                </p>
+              </button>
+            </FadeIn>
+          )}
         </div>
       </section>
 
