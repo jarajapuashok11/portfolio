@@ -111,10 +111,10 @@ export const IMAGES = {
   ],
 
   siteAnalysis: [
-    '/images/section-03-site-analysis/site-01.png',
-    '/images/section-03-site-analysis/site-02.png',
-    '/images/section-03-site-analysis/site-03.png',
-    '/images/section-03-site-analysis/site-04.png',
+    '/images/section-03-site-analysis/site-analysis-01.png',
+    '/images/section-03-site-analysis/site-analysis-02.png',
+    '/images/section-03-site-analysis/site-analysis-03.png',
+    '/images/section-03-site-analysis/site-analysis-04.png',
   ],
 
   designDevelopment: [
@@ -136,6 +136,13 @@ export const IMAGES = {
     '/images/section-09-technical/technical-02.png',
     '/images/section-09-technical/technical-03.png',
     '/images/section-09-technical/technical-04.png',
+    '/images/section-09-technical/technical-05.png',
+    '/images/section-09-technical/technical-06.png',
+    '/images/section-09-technical/technical-07.png',
+    '/images/section-09-technical/technical-08.png',
+    '/images/section-09-technical/technical-09.png',
+    '/images/section-09-technical/technical-10.png',
+    '/images/section-09-technical/technical-11.png',
   ],
 
   materials: [
