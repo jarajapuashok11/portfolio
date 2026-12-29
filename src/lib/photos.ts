@@ -4,12 +4,18 @@
  * portrait[0..15] and landscape[0..9] directly.
  */
 
-const localPhoto = (id: number, url: string, alt: string) => ({
+export const p = (
+  id: number,
+  url: string,
+  alt: string,
+) => ({
   id,
   url,
   full: url,
   alt,
 });
+
+const localPhoto = p;
 
 export type Photo = ReturnType<typeof localPhoto>;
 

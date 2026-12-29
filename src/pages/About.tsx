@@ -3,8 +3,13 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import PhotoFrame from '@/components/PhotoFrame';
 import Reveal from '@/components/Reveal';
-import { landscape, portrait } from '@/lib/photos';
+import { p } from '@/lib/photos';
 import { site } from '@/lib/site';
+
+// Images with the least overlap elsewhere on the site: development-03 is not
+// shown in any portfolio section, technical-11 only in the technical slideshow.
+const aboutPortrait = p(2001, '/development-03.png', 'Spatial planning and design development study');
+const aboutFeature = p(2002, '/technical-11.png', 'Technical drawing — Behind The Desk, Old Fire Station');
 
 const experience = [
   {
@@ -37,7 +42,7 @@ export default function About() {
         <Reveal className="md:col-span-5" delay={0.15}>
           <div className="overflow-hidden">
             <PhotoFrame
-              photo={portrait[10]}
+              photo={aboutPortrait}
               className="aspect-[4/5] w-full transition-transform duration-700 hover:scale-[1.025]"
               priority
             />
@@ -231,7 +236,7 @@ export default function About() {
           <Reveal className="md:col-span-6 md:col-start-7" delay={0.15}>
             <div className="overflow-hidden">
               <PhotoFrame
-                photo={landscape[2]}
+                photo={aboutFeature}
                 className="aspect-[4/3] w-full transition-transform duration-700 hover:scale-[1.025]"
               />
             </div>
