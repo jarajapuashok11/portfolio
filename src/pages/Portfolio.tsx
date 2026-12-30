@@ -266,9 +266,9 @@ const CAPTIONS = {
     'Building analysis',
   ],
   development: [
-    'Bubble diagrams',
-    'Spatial planning studies',
-    'Zoning diagrams',
+    'Concept sketches – Key space 1',
+    'Proposed multi-level interaction zone (inspired by terraced forms)',
+    'Photoshop test render',
     'Concept sketches',
   ],
   terraform: [
