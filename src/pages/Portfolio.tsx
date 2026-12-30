@@ -281,10 +281,6 @@ const CAPTIONS = {
     'Lighting strategy study 01',
     'Lighting strategy study 02',
   ],
-  gallery: [
-    'Final spatial view 01',
-    'Final spatial view 02',
-  ],
 };
 
 export default function Project() {
@@ -685,21 +681,6 @@ export default function Project() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* 12 — FINAL GALLERY */}
-      <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
-        <SectionHeading
-          number="12"
-          title="FINAL GALLERY."
-          intro="A closing look at the final spatial proposal."
-        />
-
-        <Gallery
-          images={IMAGES.gallery}
-          captions={CAPTIONS.gallery}
-          onOpen={(i) => open(IMAGES.gallery, i)}
-        />
       </section>
 
       {/* PROJECT CLOSING */}

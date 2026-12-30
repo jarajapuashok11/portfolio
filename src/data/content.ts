@@ -87,16 +87,6 @@ export const IMAGES = {
   ],
 
   renders: [
-    '/images/section-10/render-01.png',
-    '/images/section-10/render-02.png',
-    '/images/section-10/render-03.png',
-    '/images/section-10/render-04.png',
-    '/images/section-10/render-05.png',
-    '/images/section-10/render-06.png',
-    '/images/section-10/render-07.png',
-  ],
-
-  finalModel: [
     '/images/section-11/render-01.png',
     '/images/section-11/render-02.png',
     '/images/section-11/render-03.png',
@@ -115,10 +105,20 @@ export const IMAGES = {
     '/images/section-11/render-16.png',
   ],
 
-  // No separate section-10 image set was supplied; the final gallery reuses
-  // the two final-space images.
-  gallery: [
-    '/images/section-06-final-spaces/space-01.png',
-    '/images/section-06-final-spaces/space-02.png',
+  finalModel: [
+    '/images/section-12/model-01.png',
+    '/images/section-12/model-02.png',
+    '/images/section-12/model-03.png',
+    '/images/section-12/model-04.png',
+    '/images/section-12/model-05.png',
+    '/images/section-12/model-06.png',
+    '/images/section-12/model-07.png',
+    '/images/section-12/model-08.png',
+    '/images/section-12/model-09.png',
+    '/images/section-12/model-10.png',
+    '/images/section-12/model-11.png',
+    '/images/section-12/model-12.png',
+    '/images/section-12/model-13.png',
+    '/images/section-12/model-14.png',
   ],
 };
