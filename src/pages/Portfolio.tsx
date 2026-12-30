@@ -613,10 +613,84 @@ export default function Project() {
         </div>
       </section>
 
-      {/* 10 — FINAL GALLERY */}
+      {/* 10 — RENDER */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
         <SectionHeading
           number="10"
+          title="RENDER."
+          intro="The rendered visualisations present the proposed interior design through spatial compositions, material finishes, lighting and furniture arrangements. They illustrate how the design concept is translated into a functional and visually cohesive environment, highlighting the atmosphere and character of each space."
+        />
+
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
+          {IMAGES.renders.map((image, i) => (
+            <FadeIn
+              key={image}
+              delay={(i % 2) * 0.1}
+              className={i === 0 ? 'md:col-span-2' : undefined}
+            >
+              <button
+                onClick={() => open(IMAGES.renders, i)}
+                className="group block w-full text-left"
+              >
+                <div
+                  className={`img-zoom ${
+                    i === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
+                  } overflow-hidden bg-[#171717]`}
+                >
+                  <img
+                    src={image}
+                    alt={`Rendered visualisation ${i + 1}`}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                  Render {String(i + 1).padStart(2, '0')}
+                </p>
+              </button>
+            </FadeIn>
+          ))}
+        </div>
+      </section>
+
+      {/* 11 — FINAL MODEL IMAGES */}
+      <section className="border-t border-white/10 bg-[#111111] text-white">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+          <SectionHeading
+            number="11"
+            title="FINAL MODEL IMAGES."
+            intro="The final physical model demonstrates the design proposal through its spatial organisation, layered forms and architectural details. It provides a tangible representation of the concept, showcasing the relationship between different spaces, material expressions and the overall design composition."
+          />
+
+          <div className="grid grid-cols-1 gap-16 md:gap-24">
+            {IMAGES.finalModel.map((image, i) => (
+              <FadeIn key={image} delay={0.05}>
+                <button
+                  onClick={() => open(IMAGES.finalModel, i)}
+                  className="group block w-full text-left"
+                >
+                  <div className="img-zoom overflow-hidden bg-[#171717]">
+                    <img
+                      src={image}
+                      alt={`Final physical model view ${i + 1}`}
+                      className="h-auto w-full object-contain"
+                    />
+                  </div>
+
+                  <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                    Model view {String(i + 1).padStart(2, '0')} — {String(IMAGES.finalModel.length).padStart(2, '0')}
+                  </p>
+                </button>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12 — FINAL GALLERY */}
+      <section className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+        <SectionHeading
+          number="12"
           title="FINAL GALLERY."
           intro="A closing look at the final spatial proposal."
         />

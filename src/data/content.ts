@@ -86,6 +86,35 @@ export const IMAGES = {
     '/images/section-09-technical/technical-11.png',
   ],
 
+  renders: [
+    '/images/section-10/render-01.png',
+    '/images/section-10/render-02.png',
+    '/images/section-10/render-03.png',
+    '/images/section-10/render-04.png',
+    '/images/section-10/render-05.png',
+    '/images/section-10/render-06.png',
+    '/images/section-10/render-07.png',
+  ],
+
+  finalModel: [
+    '/images/section-11/render-01.png',
+    '/images/section-11/render-02.png',
+    '/images/section-11/render-03.png',
+    '/images/section-11/render-04.png',
+    '/images/section-11/render-05.png',
+    '/images/section-11/render-06.png',
+    '/images/section-11/render-07.png',
+    '/images/section-11/render-08.png',
+    '/images/section-11/render-09.png',
+    '/images/section-11/render-10.png',
+    '/images/section-11/render-11.png',
+    '/images/section-11/render-12.png',
+    '/images/section-11/render-13.png',
+    '/images/section-11/render-14.png',
+    '/images/section-11/render-15.png',
+    '/images/section-11/render-16.png',
+  ],
+
   // No separate section-10 image set was supplied; the final gallery reuses
   // the two final-space images.
   gallery: [
