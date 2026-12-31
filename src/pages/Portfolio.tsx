@@ -256,14 +256,14 @@ const TECHNICAL_SLIDES: SlideItem[] = IMAGES.technical.map((image, index) => ({
 
 const CAPTIONS = {
   history: [
-    'Original façade — red brickwork and stone detailing',
-    'Arched engine entrances',
-    'Decorative architectural features',
+    'Site Analysis',
+    'Building Analysis',
+    'Exterior elevation of the building',
   ],
   site: [
     'Site location map',
     'Site analysis — surrounding context',
-    'Building analysis',
+    'Day light study',
   ],
   development: [
     'Concept sketches – Key space 1',
@@ -272,10 +272,10 @@ const CAPTIONS = {
     'Concept sketches',
   ],
   terraform: [
-    'Terraced landscape references',
-    'Concept sketches',
-    'Physical test models',
-    'Furniture development',
+    'Organic strata and stepped topography.',
+    'Translating landscape layers into interior form',
+    'Volumetric studies in depth and light',
+    'Modular joinery and stepped seating',
   ],
   lighting: [
     'Lighting strategy study 01',
