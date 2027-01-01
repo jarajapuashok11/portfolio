@@ -726,7 +726,7 @@ export default function Project() {
         <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
 
           <SectionHeading
-            number="13"
+            number="12"
             title="FINAL PROPOSAL."
             intro="The final proposal brings together the design concept, spatial planning, material selection and lighting strategies into a cohesive interior environment. It illustrates the completed vision for the Old Fire Station, demonstrating how the proposed spaces respond to functionality, comfort and wellbeing while respecting the building's architectural character."
           />
