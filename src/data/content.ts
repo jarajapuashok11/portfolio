@@ -11,14 +11,14 @@ export interface Space {
  */
 export const SPACES: Space[] = [
   {
-    name: 'Private Working Booths',
-    description: 'Enclosed settings for focused work and acoustic privacy.',
+    name: 'GENERAL ARRANGEMENT PLAN - 1',
+    description: 'Ground floor zoning, circulation pathways, and spatial organisation of the adaptive reuse proposal',
     image: '/images/section-06-final-spaces/space-01.png',
     aspect: 'landscape',
   },
   {
-    name: 'Social Interaction Zone',
-    description: 'A relaxed setting for informal exchange and connection.',
+    name: 'GENERAL ARRANGEMENT PLAN - 2',
+    description: 'Detailed furniture arrangement balancing open collaborative tiers with enclosed focus zones.',
     image: '/images/section-06-final-spaces/space-02.png',
     aspect: 'landscape',
   },
