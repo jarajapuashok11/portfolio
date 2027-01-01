@@ -721,6 +721,50 @@ export default function Project() {
           </div>
         </div>
       </section>
+{/* 13 — FINAL PROPOSAL */}
+      <section className="border-t border-white/10 bg-[#111111] text-white">
+        <div className="mx-auto max-w-[1600px] px-6 py-24 md:px-12 md:py-36">
+
+          <SectionHeading
+            number="12"
+            title="FINAL PROPOSAL."
+            intro="The final proposal brings together the design concept, spatial planning, material selection and lighting strategies into a cohesive interior environment. It illustrates the completed vision for the Old Fire Station, demonstrating how the proposed spaces respond to functionality, comfort and wellbeing while respecting the building's architectural character."
+          />
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
+
+            {IMAGES.finalProposal.map((image, i) => (
+              <FadeIn
+                key={image}
+                delay={(i % 2) * 0.1}
+                className={i === 0 ? 'md:col-span-2' : undefined}
+              >
+                <button
+                  onClick={() => open(IMAGES.finalProposal, i)}
+                  className="group block w-full text-left"
+                >
+                  <div
+                    className={`img-zoom ${
+                      i === 0 ? 'aspect-[21/9]' : 'aspect-[4/3]'
+                    } overflow-hidden bg-[#171717]`}
+                  >
+                    <img
+                      src={image}
+                      alt={`Final proposal visual ${i + 1}`}
+                      className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.01]"
+                    />
+                  </div>
+
+                  <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                    Final Proposal {String(i + 1).padStart(2, '0')}
+                  </p>
+                </button>
+              </FadeIn>
+            ))}
+
+          </div>
+        </div>
+      </section>
 
       {/* PROJECT CLOSING */}
       <section className="bg-[#111111] text-white">
