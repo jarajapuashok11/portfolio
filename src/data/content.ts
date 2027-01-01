@@ -87,8 +87,8 @@ export const IMAGES = {
     '/images/section-09-technical/technical-09.png',
     '/images/section-09-technical/technical-10.png',
     '/images/section-09-technical/technical-11.png',
-    '/images/section-07-technical/material-02.png',
-     '/images/section-07-technical/material-01.png'
+    '/images/section-09-technical/material-02.png',
+     '/images/section-09-technical/material-01.png'
   ],
 
   renders: [
