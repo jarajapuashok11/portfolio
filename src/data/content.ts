@@ -66,11 +66,7 @@ export const IMAGES = {
   materials: [
     {
       label: 'Material Study 01',
-      image: '/images/section-07-materials/material-01.png',
-    },
-    {
-      label: 'Material Study 02',
-      image: '/images/section-07-materials/material-02.png',
+      image: '/images/section-07-materials/material.png',
     },
   ],
 
@@ -91,6 +87,8 @@ export const IMAGES = {
     '/images/section-09-technical/technical-09.png',
     '/images/section-09-technical/technical-10.png',
     '/images/section-09-technical/technical-11.png',
+    '/images/section-07-technical/material-02.png',
+     '/images/section-07-technical/material-01.png'
   ],
 
   renders: [
@@ -128,4 +126,11 @@ export const IMAGES = {
     '/images/section-12/model-13.png',
     '/images/section-12/model-14.png',
   ],
+  finalproposal: [
+  '/images/section-13/image-01.png',
+  '/images/section-13/image-02.png',
+  '/images/section-13/image-03.png',
+  '/images/section-13/image-04.png',
+  '/images/section-13/image-05.png',
+],
 };
