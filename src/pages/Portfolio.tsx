@@ -658,27 +658,37 @@ export default function Project() {
             intro="The final physical model demonstrates the design proposal through its spatial organisation, layered forms and architectural details. It provides a tangible representation of the concept, showcasing the relationship between different spaces, material expressions and the overall design composition."
           />
 
-          <div className="grid grid-cols-1 gap-16 md:gap-24">
-            {IMAGES.finalModel.map((image, i) => (
-              <FadeIn key={image} delay={0.05}>
-                <button
-                  onClick={() => open(IMAGES.finalModel, i)}
-                  className="group block w-full text-left"
-                >
-                  <div className="img-zoom overflow-hidden bg-[#171717]">
-                    <img
-                      src={image}
-                      alt={`Final physical model view ${i + 1}`}
-                      className="h-auto w-full object-contain"
-                    />
-                  </div>
+          <div className="grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-12">
+            {IMAGES.finalModel.map((image, i) => {
+              // 1st and 4th views are full-width features; everything else
+              // flows in the two-column grid (2nd and 3rd form the first pair).
+              const featured = i === 0 || i === 3;
 
-                  <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
-                    Model view {String(i + 1).padStart(2, '0')} — {String(IMAGES.finalModel.length).padStart(2, '0')}
-                  </p>
-                </button>
-              </FadeIn>
-            ))}
+              return (
+                <FadeIn
+                  key={image}
+                  delay={0.05}
+                  className={featured ? 'md:col-span-2' : undefined}
+                >
+                  <button
+                    onClick={() => open(IMAGES.finalModel, i)}
+                    className="group block w-full text-left"
+                  >
+                    <div className="img-zoom overflow-hidden bg-[#171717]">
+                      <img
+                        src={image}
+                        alt={`Final physical model view ${i + 1}`}
+                        className="h-auto w-full object-contain"
+                      />
+                    </div>
+
+                    <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                      Model view {String(i + 1).padStart(2, '0')} — {String(IMAGES.finalModel.length).padStart(2, '0')}
+                    </p>
+                  </button>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </section>
