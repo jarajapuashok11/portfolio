@@ -126,7 +126,7 @@ export const IMAGES = {
     '/images/section-12/model-13.png',
     '/images/section-12/model-14.png',
   ],
-  finalproposal: [
+  finalProposal: [
   '/images/section-13/image-01.png',
   '/images/section-13/image-02.png',
   '/images/section-13/image-03.png',
