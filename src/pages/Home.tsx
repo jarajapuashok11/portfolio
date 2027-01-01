@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PhotoFrame from '@/components/PhotoFrame';
 import Reveal from '@/components/Reveal';
+import { landscape, portrait } from '@/lib/photos';
 import { IMAGES } from '@/data/content';
 import { site } from '@/lib/site';
 
@@ -43,7 +44,6 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
-
         {/* Background image with charcoal-grey shade */}
         <div className="absolute inset-0">
           <img
@@ -105,7 +105,6 @@ export default function Home() {
 
           {/* Left side - Text */}
           <div className="relative z-10 md:col-span-7">
-
             {/* Section label */}
             <Reveal>
               <div className="mb-12 flex items-center gap-6">
@@ -146,29 +145,25 @@ export default function Home() {
                 </div>
               </div>
             </Reveal>
-
           </div>
 
           {/* Right side - Interior Image */}
           <Reveal delay={0.2} className="relative md:col-span-5">
             <div className="relative">
               <img
-                src="images/intro.png"
+                src="/images/intro.png"
                 alt="Interior design architectural composition"
                 className="h-[500px] w-full object-cover md:h-[650px]"
               />
               <div className="pointer-events-none absolute inset-0 border border-white/10" />
             </div>
           </Reveal>
-
         </div>
       </section>
 
       {/* Selected Work Section */}
       <section className="overflow-hidden bg-[#090909] py-20 text-white md:py-28">
-
         <div className="mx-auto max-w-[1600px] px-6 md:px-12">
-
           {/* Section heading */}
           <Reveal>
             <div className="mb-8 flex items-center gap-6">
@@ -208,37 +203,40 @@ export default function Home() {
               />
             </div>
           </Reveal>
-
         </div>
 
-       {/* Moving image gallery */}
-<div className="mt-12 overflow-hidden border-y border-white/10 bg-[#090909] py-6 md:mt-16 md:py-8">
-  <motion.div
-    className="flex w-max gap-4"
-    animate={{ x: ['0%', '-50%'] }}
-    transition={{
-      duration: 75,
-      ease: 'linear',
-      repeat: Infinity,
-    }}
-  >
-    {[...IMAGES.renders, ...IMAGES.finalModel, ...IMAGES.renders, ...IMAGES.finalModel].map(
-      (photo, index) => (
-        <div
-          key={index}
-          className="h-[170px] w-[230px] shrink-0 overflow-hidden md:h-[240px] md:w-[340px]"
-        >
-          <img
-            src={photo}
-            alt={`Interior design portfolio image ${index + 1}`}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-          />
+        {/* Moving image gallery */}
+        <div className="mt-12 overflow-hidden border-y border-white/10 bg-[#090909] py-6 md:mt-16 md:py-8">
+          <motion.div
+            className="flex w-max gap-4"
+            animate={{ x: ['0%', '-50%'] }}
+            transition={{
+              duration: 75,
+              ease: 'linear',
+              repeat: Infinity,
+            }}
+          >
+            {[
+              ...IMAGES.renders,
+              ...IMAGES.finalModel,
+              ...IMAGES.renders,
+              ...IMAGES.finalModel,
+            ].map((photo, index) => (
+              <div
+                key={index}
+                className="h-[170px] w-[230px] shrink-0 overflow-hidden md:h-[240px] md:w-[340px]"
+              >
+                <img
+                  src={photo}
+                  alt={`Interior design portfolio image ${index + 1}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </div>
+            ))}
+          </motion.div>
         </div>
-      )
-    )}
-  </motion.div>
-</div>
+      </section>
 
       {/* Contact preview */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 text-center md:px-12 md:py-40">
