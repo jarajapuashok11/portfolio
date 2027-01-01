@@ -6,10 +6,9 @@ import Reveal from '@/components/Reveal';
 import { p } from '@/lib/photos';
 import { site } from '@/lib/site';
 
-// Images with the least overlap elsewhere on the site: development-03 is not
-// shown in any portfolio section, technical-11 only in the technical slideshow.
-const aboutPortrait = p(2001, '/development-03.png', 'Spatial planning and design development study');
-const aboutFeature = p(2002, '/technical-11.png', 'Technical drawing — Behind The Desk, Old Fire Station');
+// Your own photographs, shown on the About page only.
+const aboutPortrait = p(2001, '/images/about-01.png', 'Eshwar Gosangi — portrait and studio work');
+const aboutFeature = p(2002, '/images/about-02.png', 'Featured project — interior design work by Eshwar Gosangi');
 
 const experience = [
   {
