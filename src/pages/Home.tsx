@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PhotoFrame from '@/components/PhotoFrame';
 import Reveal from '@/components/Reveal';
-import { hero, landscape, photographer, portrait } from '@/lib/photos';
+import { IMAGES } from '@/data/content';
 import { site } from '@/lib/site';
 
 const featured = [
@@ -211,39 +211,34 @@ export default function Home() {
 
         </div>
 
-        {/* Moving image gallery */}
-        <div className="mt-12 overflow-hidden border-y border-white/10 bg-[#090909] py-6 md:mt-16 md:py-8">
-
-          <motion.div
-            className="flex w-max gap-4"
-            animate={{ x: ['0%', '-50%'] }}
-            transition={{
-              duration: 75,
-              ease: 'linear',
-              repeat: Infinity,
-            }}
-          >
-
-            {[...landscape, ...portrait, ...landscape, ...portrait].map(
-              (photo, index) => (
-                <div
-                  key={index}
-                  className="h-[170px] w-[230px] shrink-0 overflow-hidden md:h-[240px] md:w-[340px]"
-                >
-                  <img
-                    src={photo.url}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </div>
-              )
-            )}
-
-          </motion.div>
-
+       {/* Moving image gallery */}
+<div className="mt-12 overflow-hidden border-y border-white/10 bg-[#090909] py-6 md:mt-16 md:py-8">
+  <motion.div
+    className="flex w-max gap-4"
+    animate={{ x: ['0%', '-50%'] }}
+    transition={{
+      duration: 75,
+      ease: 'linear',
+      repeat: Infinity,
+    }}
+  >
+    {[...IMAGES.renders, ...IMAGES.finalModel, ...IMAGES.renders, ...IMAGES.finalModel].map(
+      (photo, index) => (
+        <div
+          key={index}
+          className="h-[170px] w-[230px] shrink-0 overflow-hidden md:h-[240px] md:w-[340px]"
+        >
+          <img
+            src={photo}
+            alt={`Interior design portfolio image ${index + 1}`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+          />
         </div>
-      </section>
+      )
+    )}
+  </motion.div>
+</div>
 
       {/* Contact preview */}
       <section className="mx-auto max-w-[1600px] px-6 py-24 text-center md:px-12 md:py-40">
