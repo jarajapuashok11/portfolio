@@ -271,6 +271,12 @@ const CAPTIONS = {
     'Photoshop test render',
     'Concept sketches',
   ],
+  developmentGrid: [
+    'Bubble Diagram 1',
+    'Bubble Diagram 2',
+    'Zoning 1',
+    'Zoning 2',
+  ],
   terraform: [
     'Organic strata and stepped topography.',
     'Translating landscape layers into interior form',
@@ -407,6 +413,29 @@ export default function Project() {
     </FadeIn>
   ))}
 </div>
+
+        <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
+          {IMAGES.designDevelopmentGrid.map((image, i) => (
+            <FadeIn key={image} delay={(i % 2) * 0.1}>
+              <button
+                onClick={() => open(IMAGES.designDevelopmentGrid, i)}
+                className="group block w-full text-left"
+              >
+                <div className="img-zoom aspect-[4/3] w-full overflow-hidden bg-[#171717]">
+                  <img
+                    src={image}
+                    alt={CAPTIONS.developmentGrid[i]}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+
+                <p className="mt-3 text-[11px] font-light uppercase tracking-[0.2em] text-white/50">
+                  {CAPTIONS.developmentGrid[i]}
+                </p>
+              </button>
+            </FadeIn>
+          ))}
+        </div>
         </div>
       </section>
 

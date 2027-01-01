@@ -47,6 +47,13 @@ export const IMAGES = {
     '/images/section-04-development/development-04.png',
   ],
 
+  designDevelopmentGrid: [
+    '/images/section-04-development/development-05.png',
+    '/images/section-04-development/development-06.png',
+    '/images/section-04-development/development-07.png',
+    '/images/section-04-development/development-08.png',
+  ],
+
   terraform: [
     '/images/section-05-terraform/terraform-01.png',
     '/images/section-05-terraform/terraform-02.png',
